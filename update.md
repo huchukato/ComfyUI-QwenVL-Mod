@@ -1,5 +1,9 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.12.14 (2026/12/04)
+
+- New HF VL model in the dropdown: `Qwen3.6-12B-IQ-Ultra-Heretic-Uncensored-Thinking` (DavidAU, ~24GB bf16) — fills the mid tier between the 9B default and the 27B TTURBO; intelligence-tuned variant, standard qwen3_5 VL arch so it loads with no extra deps.
+
 ## Version 2.12.12 (2026/11/15)
 
 - Duration clamp fix: selecting a duration a preset does not define (e.g. 20s on MiniMax presets — 20s is LTX-only) silently fell back to the preset's default (5s). `resolve_prompt_key` now clamps to the closest available duration instead (MiniMax 20s -> 15s, the model's real maximum).
