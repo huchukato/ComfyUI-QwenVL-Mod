@@ -20,16 +20,6 @@
         "4bit": 3.0
       }
     },
-    "Qwen3.6-12B-IQ-Ultra-Heretic-Thinking": {
-      "repo_id": "DavidAU/Qwen3.6-12B-IQ-Ultra-Heretic-Uncensored-Thinking",
-      "default": false,
-      "quantized": false,
-      "vram_requirement": {
-        "full": 25.0,
-        "8bit": 13.0,
-        "4bit": 8.0
-      }
-    },
     "Qwen3.8-27B-TTURBO-Fable-CF-709-ULTRA-Heretic": {
       "repo_id": "DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored",
       "default": false,

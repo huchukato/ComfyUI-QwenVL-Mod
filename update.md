@@ -1,5 +1,9 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.12.15 (2026/12/04)
+
+- Removed the `Qwen3.6-12B-IQ-Ultra-Heretic-Thinking` entry added in 2.12.14: the model collapses into repetition loops on structured outputs.
+
 ## Version 2.12.14 (2026/12/04)
 
 - New HF VL model in the dropdown: `Qwen3.6-12B-IQ-Ultra-Heretic-Uncensored-Thinking` (DavidAU, ~24GB bf16) — fills the mid tier between the 9B default and the 27B TTURBO; intelligence-tuned variant, standard qwen3_5 VL arch so it loads with no extra deps.
