@@ -239,11 +239,15 @@ class AILab_QwenVL_PromptEnhancer(QwenVLBase):
                 camera_tag=camera_tag,
             )
 
+        enhanced = enhanced.strip()
+        if found_style_tag:
+            enhanced = re.sub(rf"^\[{re.escape(found_style_tag)}\]\s*", "", enhanced, count=1, flags=re.IGNORECASE).strip()
+
         # Save the generated prompt for future bypass mode
-        LAST_SAVED_PROMPT = enhanced.strip()
+        LAST_SAVED_PROMPT = enhanced
         print(f"[QwenVL PromptEnhancer HF] Saved prompt for bypass mode: {LAST_SAVED_PROMPT[:50]}...")
 
-        return (enhanced.strip(),)
+        return (enhanced,)
 
     def _invoke_qwen(
         self,

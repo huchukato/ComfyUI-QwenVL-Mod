@@ -694,7 +694,9 @@ class AILab_QwenVL_GGUF_PromptEnhancer:
             final = clean_model_output(translated, OutputCleanConfig(mode="prompt")) or translated.strip()
         else:
             final = clean_model_output(enhanced, OutputCleanConfig(mode="prompt")) or enhanced.strip()
-        
+        if found_style_tag:
+            final = re.sub(rf"^\[{re.escape(found_style_tag)}\]\s*", "", final, count=1, flags=re.IGNORECASE).strip()
+
         # Cache the generated text
         PROMPT_CACHE[cache_key] = {
             "text": final,

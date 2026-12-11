@@ -1,5 +1,10 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.12.16 (2026/12/11)
+
+- The literal `[TAG]` marker from `style_tag` no longer leaks into the enhanced prompt: it stays in the rewrite directive toward the VL (where it belongs), but is stripped from the final output on both HF and GGUF enhancers — diffusion models get clean natural-language prompts (e.g. `[ANIME] A vibrant...` becomes `A vibrant...`).
+
+
 ## Version 2.12.15 (2026/12/04)
 
 - Removed the `Qwen3.6-12B-IQ-Ultra-Heretic-Thinking` entry added in 2.12.14: the model collapses into repetition loops on structured outputs.
