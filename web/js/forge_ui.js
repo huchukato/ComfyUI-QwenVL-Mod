@@ -23,11 +23,16 @@ export function injectForgeTheme() {
  */
 export function fxAutoHeight(node, widget, el) {
     const apply = () => {
-        widget.computedHeight = el.offsetHeight + 6;
-        const [w, h] = node.computeSize();
-        node.setSize([Math.max(node.size[0] ?? 0, w), h]);
+        const h = el.offsetHeight + 6;
+        widget.computedHeight = h;
+        widget.height = h;
+        widget.computeSize = () => [0, h];
+        const [w, size] = node.computeSize();
+        node.setSize([Math.max(node.size?.[0] ?? 0, w), size]);
+        node.setDirtyCanvas?.(true, true);
     };
     new ResizeObserver(apply).observe(el);
+    requestAnimationFrame(apply);
     apply();
 }
 
