@@ -55,6 +55,11 @@ def _apply_style_tag(prompt, style_tag):
     return f"{directive}\n\n{prompt.strip()}" if prompt and prompt.strip() else directive
 
 
+def _with_ui(result):
+    text = result[0] if isinstance(result, (list, tuple)) else result
+    return {"ui": {"text": [text]}, "result": result}
+
+
 def _combined_model_list():
     hf_models = sorted(HF_VL_MODELS.keys())
     gguf_all = GGUF_VL_CATALOG.get("models") or {}
@@ -148,7 +153,7 @@ class QwenVL_Unified:
         extra_images = [kwargs[f"image{i}"] for i in range(4, 10) if kwargs.get(f"image{i}") is not None]
         if model_name.startswith(GGUF_PREFIX):
             m = model_name[len(GGUF_PREFIX):]
-            return self._gguf.process(
+            return _with_ui(self._gguf.process(
                 model_name=m,
                 device="auto",
                 preset_prompt=preset_prompt,
@@ -175,13 +180,13 @@ class QwenVL_Unified:
                 video=video,
                 duration=duration,
                 extra_images=extra_images,
-            )
+            ))
 
         if model_name.startswith(HF_PREFIX):
             m = model_name[len(HF_PREFIX):]
         else:
             m = model_name
-        return self._hf.process(
+        return _with_ui(self._hf.process(
             model_name=m,
             quantization=Quantization.FP16.value,
             attention_mode="auto",
@@ -206,7 +211,7 @@ class QwenVL_Unified:
             frame_count=frame_count,
             duration=duration,
             extra_images=extra_images,
-        )
+        ))
 
 
 class QwenVL_Unified_Advanced(QwenVL_Unified):
@@ -301,7 +306,7 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
         extra_images = [kwargs[f"image{i}"] for i in range(4, 10) if kwargs.get(f"image{i}") is not None]
         if model_name.startswith(GGUF_PREFIX):
             m = model_name[len(GGUF_PREFIX):]
-            return self._gguf.process(
+            return _with_ui(self._gguf.process(
                 model_name=m,
                 device=device,
                 preset_prompt=preset_prompt,
@@ -328,13 +333,13 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
                 video=video,
                 duration=duration,
                 extra_images=extra_images,
-            )
+            ))
 
         if model_name.startswith(HF_PREFIX):
             m = model_name[len(HF_PREFIX):]
         else:
             m = model_name
-        return self._hf.process(
+        return _with_ui(self._hf.process(
             model_name=m,
             quantization=quantization,
             attention_mode=attention_mode,
@@ -359,7 +364,7 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
             frame_count=frame_count,
             duration=duration,
             extra_images=extra_images,
-        )
+        ))
 
 
 NODE_CLASS_MAPPINGS = {

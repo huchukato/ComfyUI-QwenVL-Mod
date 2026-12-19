@@ -183,6 +183,8 @@ async def _generate(request):
         if data.get("duration") is not None:
             kwargs["duration"] = str(data["duration"])
         result = await asyncio.to_thread(_GENERATE_NODE.process, **kwargs)
+        if isinstance(result, dict):
+            result = result.get("result")
         text = result[0] if isinstance(result, (list, tuple)) else result
         return web.json_response({"text": text})
     except ValueError as error:
