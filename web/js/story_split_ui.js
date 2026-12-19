@@ -7,18 +7,22 @@ app.registerExtension({
     name: "qwenvl.story_split_ui",
     async beforeRegisterNodeDef(nodeType, nodeData) {
         if (nodeData.name !== "StorySplitNode") return;
+        const onNodeCreated = nodeType.prototype.onNodeCreated;
+        nodeType.prototype.onNodeCreated = function () {
+            const ret = onNodeCreated?.apply(this, arguments);
+            injectForgeTheme();
+            const root = fxEl("div", "fx-panel fx-face");
+            const out = fxEl("div", "fx-output");
+            out.textContent = "(run the node to see the 4 split prompts)";
+            root.append(out);
+            fxDOMPanel(this, "story_split_view", root);
+            this.__fxSplit = out;
+            return ret;
+        };
         const onExecuted = nodeType.prototype.onExecuted;
         nodeType.prototype.onExecuted = function (message) {
             onExecuted?.apply(this, arguments);
-            if (!message?.split_prompts) return;
-            injectForgeTheme();
-            if (!this.__fxSplit) {
-                const root = fxEl("div", "fx-panel fx-face");
-                const out = fxEl("div", "fx-output");
-                root.append(out);
-                fxDOMPanel(this, "story_split_view", root);
-                this.__fxSplit = out;
-            }
+            if (!message?.split_prompts || !this.__fxSplit) return;
             const parts = message.split_prompts ?? [];
             const debug = message.debug ?? "";
             this.__fxSplit.textContent =

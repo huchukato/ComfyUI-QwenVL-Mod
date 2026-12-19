@@ -222,13 +222,14 @@ app.registerExtension({
             // Forge look: dark header + body, replacing the family's teal theme.
             this.color = "#181827";
             this.bgcolor = "#10101b";
-            this.size[0] = Math.max(this.size[0] ?? 0, 550);
+            const minW = () => this.setSize([Math.max(this.size?.[0] ?? 0, 550), this.size?.[1] ?? 140]);
+            minW();
             // Serialized workflows restore their saved size after
             // onNodeCreated — re-apply the minimum once configure finishes.
             const conf = this.onConfigure;
             this.onConfigure = function () {
                 const r = conf?.apply(this, arguments);
-                this.size[0] = Math.max(this.size?.[0] ?? 0, 550);
+                minW();
                 return r;
             };
             return ret;

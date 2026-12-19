@@ -59,6 +59,7 @@ const LEGACY_NODES = new Set([
     "AILab_QwenVL_GGUF_Advanced",
     "AILab_QwenVL_PromptEnhancer",
     "AILab_QwenVL_GGUF_PromptEnhancer",
+    "QwenVL_LoadMedia",
 ]);
 
 app.registerExtension({

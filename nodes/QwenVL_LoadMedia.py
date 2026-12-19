@@ -83,6 +83,8 @@ class QwenVL_LoadMedia:
     RETURN_NAMES = ("image", "video", "path")
     FUNCTION = "load"
     CATEGORY = "🔮 QwenVL-Mod/Utils"
+    DEPRECATED = True
+    DEV_ONLY = True
     OUTPUT_NODE = True
 
     @classmethod
