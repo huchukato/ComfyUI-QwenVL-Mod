@@ -18,7 +18,8 @@ accelerate
 # Kept commented on purpose: llama-cpp-python often builds from source
 # (needs cmake/compiler) and a failed build would break the whole node
 # install via ComfyUI Manager. Pods ship a CUDA wheel in the base image;
-# local users should install it manually or follow docs/GGUF_MANUAL_INSTALL.md
+# local users can run `python install_gguf_backend.py` (auto-picks the JamePeng
+# prebuilt wheel for their OS/Python/CUDA) or follow docs/GGUF_MANUAL_INSTALL.md
 # llama-cpp-python
 
 # Optional: Flash Attention 2 for 2-3x performance boost (RTX 20+)
