@@ -68,7 +68,11 @@ export function fxSection(node, title, { open = false } = {}) {
     const setOpen = (v) => {
         body.hidden = !v;
         caret.classList.toggle("open", v);
-        requestAnimationFrame(() => node?.setSize?.(node.computeSize()));
+        requestAnimationFrame(() => {
+            if (!node) return;
+            const size = node.computeSize();
+            node.setSize?.([Math.max(node.size?.[0] ?? 0, size[0]), size[1]]);
+        });
     };
     head.onclick = () => setOpen(body.hidden);
     setOpen(open);
