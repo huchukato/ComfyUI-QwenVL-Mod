@@ -25,6 +25,10 @@ function reindexLinks(node) {
 }
 
 function growImageInputs(node) {
+    // Never mutate slots while a workflow is being deserialized: graph.links
+    // isn't populated yet, so reindexLinks can't repair the shifted
+    // target_slot indices and restored links land on the wrong input.
+    if (app.configuringGraph) return;
     const slots = (node.inputs ?? []).filter((i) => IMAGE_SLOT.test(i.name ?? ""));
     for (let i = slots.length - 1; i > 0; i--) {
         if (slots[i].link == null && slots[i - 1].link == null) {
@@ -293,7 +297,10 @@ app.registerExtension({
         const origConfigure = nodeType.prototype.onConfigure;
         nodeType.prototype.onConfigure = function () {
             const ret = origConfigure?.apply(this, arguments);
-            growImageInputs(this);
+            // No growImageInputs here: during deserialize graph.links isn't
+            // populated yet, so shifting input slots leaves stale target_slot
+            // indices — links land on the wrong input (the "IMAGE on duration"
+            // bug). Serialized inputs are already in the right shape.
             this.__fxFace?.sync();
             return ret;
         };
