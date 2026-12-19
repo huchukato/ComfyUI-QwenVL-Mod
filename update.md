@@ -1,5 +1,10 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.13.5 (2026/12/19)
+
+- **GGUF `_invoke` JSON fix**: when a caller requests `response_format: json_object` (as the MiniMax H3 NG Director's Analyze/Make-prompt routes always do), the output cleaner no longer unwraps the answer — `strip_json_wrappers` was extracting the suggestion's `content` key and discarding the rest, so every GGUF analysis failed with "provider's answer was not readable JSON". GGUF analyze/plan now works; HF path unchanged.
+
+
 ## Version 2.13.0 (2026/12/19)
 
 - **Qwen Forge**: the pack consolidates into a single node — `QwenVL Unified` is now displayed as **Qwen Forge** (registry DisplayName: "Qwen Forge — Enhanced Vision-Language"); new ⚒️ icon on nodes and the Add Node folder.
