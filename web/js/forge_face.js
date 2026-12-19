@@ -25,6 +25,12 @@ function buildFace(node) {
         el.addEventListener("change", () => { w.value = get(); w.callback?.(w.value); });
     };
 
+    const field = (label, ...els) => {
+        const c = fxEl("div", "fx-col");
+        c.append(fxEl("div", "fx-face-label", label), ...els);
+        return c;
+    };
+
     const root = fxEl("div", "fx-panel fx-face");
 
     // ── head: model + seed ─────────────────────────────────────────
@@ -38,14 +44,15 @@ function buildFace(node) {
         modelSel.append(o);
     }
     bind(modelW, modelSel, () => modelSel.value, (v) => { modelSel.value = v; });
-    head.append(modelSel);
+    head.append(field("Model", modelSel));
 
     const seedW = findWidget(node, "seed");
     const seedIn = fxEl("input", "fx-field fx-face-seed");
     seedIn.type = "number";
     seedIn.title = "seed";
     bind(seedW, seedIn, () => Number(seedIn.value), (v) => { seedIn.value = v; });
-    head.append(seedIn);
+    const seedRow = fxEl("div", "fx-face-head");
+    seedRow.append(seedIn);
 
     const ctrlW = findWidget(node, "control_after_generate");
     if (ctrlW?.options?.values) {
@@ -56,12 +63,16 @@ function buildFace(node) {
             ctrl.append(o);
         }
         bind(ctrlW, ctrl, () => ctrl.value, (v) => { ctrl.value = v; });
-        head.append(ctrl);
+        seedRow.append(ctrl);
     }
+    const seedCol = field("Seed", seedRow);
+    seedCol.style.flex = "0 0 auto";
+    head.append(seedCol);
     root.append(head);
 
     // ── preset + camera ────────────────────────────────────────────
     const row2 = fxEl("div", "fx-face-head");
+    const FACE_LABELS = { preset_prompt: "Preset", camera_tag: "Camera tag" };
     for (const name of ["preset_prompt", "camera_tag"]) {
         const w = findWidget(node, name);
         if (!w) continue;
@@ -73,7 +84,7 @@ function buildFace(node) {
         }
         sel.title = name.replace(/_/g, " ");
         bind(w, sel, () => sel.value, (v) => { sel.value = v; });
-        row2.append(sel);
+        row2.append(field(FACE_LABELS[name], sel));
     }
     root.append(row2);
 
