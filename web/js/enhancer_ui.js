@@ -1,5 +1,5 @@
 import { app } from "/scripts/app.js";
-import { injectForgeTheme, fxEl, fxGroupWidgets } from "./forge_ui.js";
+import { injectForgeTheme, fxEl, fxGroupWidgets, fxAutoHeight } from "./forge_ui.js";
 
 // Forge UI pass for the QwenVL nodes: the rarely-touched inference/backend
 // knobs collapse into styled sections — Pixaroma-style clean node body,
@@ -42,12 +42,12 @@ app.registerExtension({
                             .map((w) => w.name))
                         : names)
             );
-            this.addDOMWidget("forge_advanced", "fxPanel", panel, {
+            const dw = this.addDOMWidget("forge_advanced", "fxPanel", panel, {
                 serialize: false,
                 hideOnZoom: false,
             });
             this.__fxRefresh = () => refreshes.forEach((r) => r());
-            requestAnimationFrame(() => this.setSize(this.computeSize()));
+            fxAutoHeight(this, dw, panel);
             return ret;
         };
 

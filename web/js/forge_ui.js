@@ -16,6 +16,20 @@ export function injectForgeTheme() {
     document.head.appendChild(link);
 }
 
+/**
+ * Keep a DOM widget's computedHeight synced to its element, and the node sized
+ * to fit. Required on the Classic renderer, which draws the node body from
+ * widget heights — without it the panel spills past the node bounds.
+ */
+export function fxAutoHeight(node, widget, el) {
+    const apply = () => {
+        widget.computedHeight = el.offsetHeight + 6;
+        node.setSize(node.computeSize());
+    };
+    new ResizeObserver(apply).observe(el);
+    apply();
+}
+
 export function fxEl(tag, cls, text) {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
