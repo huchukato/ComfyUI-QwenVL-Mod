@@ -242,9 +242,9 @@ input[type="number"].fx-field {
 .fx-face {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
     box-sizing: border-box;
-    padding: 2px;
+    padding: 6px 4px;
     color: var(--fx-text);
     font: 12px var(--fx-font);
 }
@@ -262,7 +262,7 @@ input[type="number"].fx-field {
 .fx-col {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     flex: 1;
     min-width: 0;
 }
@@ -279,6 +279,7 @@ input[type="number"].fx-field {
 .fx-face-label {
     color: var(--fx-accent);
     font: 700 11px/1 var(--fx-font);
+    margin-top: 2px;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     display: flex;
@@ -368,8 +369,8 @@ input[type="number"].fx-field {
 .fx-bar {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 8px;
+    gap: 8px;
+    margin-top: 12px;
     flex-wrap: wrap;
 }
 
