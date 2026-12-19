@@ -46,6 +46,7 @@ app.registerExtension({
                 serialize: false,
                 hideOnZoom: false,
             });
+            dw.serializeValue = () => undefined;
             this.__fxRefresh = () => refreshes.forEach((r) => r());
             fxAutoHeight(this, dw, panel);
             return ret;

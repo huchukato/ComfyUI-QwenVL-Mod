@@ -8,7 +8,7 @@ import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget, fxAutoHeight } fr
 // Widgets stay alive underneath (hidden) so workflows serialize unchanged.
 
 const FACE_NODES = new Set(["QwenVL_Unified"]);
-const ADVANCED = ["camera_tag", "max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
+const ADVANCED = ["max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
 
 function findWidget(node, name) {
     return node.widgets?.find((w) => w.name === name);
@@ -217,6 +217,7 @@ app.registerExtension({
                 serialize: false,
                 hideOnZoom: false,
             });
+            dw.serializeValue = () => undefined;
             this.__fxFace = face;
             face.sync();
             // Dark body over the family's tinted bg, and a sane minimum width.

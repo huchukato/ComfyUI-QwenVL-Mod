@@ -362,6 +362,7 @@ input[type="number"].fx-field {
     align-items: center;
     gap: 6px;
     margin-top: 2px;
+    flex-wrap: wrap;
 }
 
 .fx-bar .fx-spacer {
