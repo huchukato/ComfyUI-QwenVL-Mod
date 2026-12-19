@@ -1301,7 +1301,7 @@ class AILab_QwenVL(QwenVLBase):
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("PROMPT",)
     FUNCTION = "process"
-    CATEGORY = "🔮 QwenVL-Mod"
+    CATEGORY = "⚒️ QwenVL-Mod"
     DEPRECATED = True
     DEV_ONLY = True
 
@@ -1354,7 +1354,7 @@ class AILab_QwenVL_Advanced(QwenVLBase):
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("PROMPT",)
     FUNCTION = "process"
-    CATEGORY = "🔮 QwenVL-Mod"
+    CATEGORY = "⚒️ QwenVL-Mod"
     DEPRECATED = True
     DEV_ONLY = True
 
@@ -1501,6 +1501,6 @@ def style_reference_guard(preset_name, prompt=""):
     return ""
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "AILab_QwenVL": "🧠 QwenVL-Mod",
-    "AILab_QwenVL_Advanced": "🧠 QwenVL-Mod (Advanced)",
+    "AILab_QwenVL": "⚒️ QwenVL-Mod",
+    "AILab_QwenVL_Advanced": "⚒️ QwenVL-Mod (Advanced)",
 }

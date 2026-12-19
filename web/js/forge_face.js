@@ -8,7 +8,7 @@ import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget, fxDOMPanel } from
 // Widgets stay alive underneath (hidden) so workflows serialize unchanged.
 
 const FACE_NODES = new Set(["QwenVL_Unified"]);
-const ADVANCED = ["style_tag", "frame_count", "max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
+const ADVANCED = ["frame_count", "max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
 
 // Growable reference-image slots, MiniMax-H3-style: always exactly one empty
 // trailing image slot — connect it and the next appears, disconnect and the
@@ -16,17 +16,34 @@ const ADVANCED = ["style_tag", "frame_count", "max_tokens", "keep_model_loaded",
 const MAX_IMAGES = 9;
 const IMAGE_SLOT = /^image\d*$/;
 
+function reindexLinks(node) {
+    node.inputs.forEach((inp, idx) => {
+        if (inp.link != null && node.graph?.links?.[inp.link]) {
+            node.graph.links[inp.link].target_slot = idx;
+        }
+    });
+}
+
 function growImageInputs(node) {
     const slots = (node.inputs ?? []).filter((i) => IMAGE_SLOT.test(i.name ?? ""));
     for (let i = slots.length - 1; i > 0; i--) {
         if (slots[i].link == null && slots[i - 1].link == null) {
             node.removeInput(node.inputs.indexOf(slots[i]));
             slots.pop();
+            reindexLinks(node);
         } else break;
     }
     const last = slots[slots.length - 1];
     if (last && last.link != null && slots.length < MAX_IMAGES) {
         node.addInput(`image${slots.length + 1}`, "IMAGE");
+        // Keep `video` last: move the new slot above it and fix link
+        // target_slot indices for every input that shifted.
+        const videoIdx = node.inputs.findIndex((i) => i.name === "video");
+        if (videoIdx >= 0 && videoIdx < node.inputs.length - 1) {
+            const added = node.inputs.pop();
+            node.inputs.splice(videoIdx, 0, added);
+            reindexLinks(node);
+        }
     }
 }
 
@@ -92,8 +109,8 @@ function buildFace(node) {
 
     // ── preset + camera ────────────────────────────────────────────
     const row2 = fxEl("div", "fx-face-head");
-    const FACE_LABELS = { preset_prompt: "Preset", camera_tag: "Camera tag" };
-    for (const name of ["preset_prompt", "camera_tag"]) {
+    const FACE_LABELS = { preset_prompt: "Preset", camera_tag: "Camera tag", style_tag: "Style tag" };
+    for (const name of ["preset_prompt", "camera_tag", "style_tag"]) {
         const w = findWidget(node, name);
         if (!w) continue;
         const sel = fxEl("select", "fx-field");

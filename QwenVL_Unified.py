@@ -121,7 +121,7 @@ class QwenVL_Unified:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("PROMPT",)
     FUNCTION = "process"
-    CATEGORY = "🔮 QwenVL-Mod"
+    CATEGORY = "⚒️ QwenVL-Mod"
 
     def process(
         self,
@@ -368,6 +368,6 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "QwenVL_Unified": "🧠 QwenVL Unified (HF / GGUF)",
-    "QwenVL_Unified_Advanced": "🧠 QwenVL Unified Advanced (HF / GGUF)",
+    "QwenVL_Unified": "⚒️ QwenVL Unified (HF / GGUF)",
+    "QwenVL_Unified_Advanced": "⚒️ QwenVL Unified Advanced (HF / GGUF)",
 }

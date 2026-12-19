@@ -1100,7 +1100,7 @@ class AILab_QwenVL_GGUF(QwenVLGGUFBase):
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("PROMPT",)
     FUNCTION = "process"
-    CATEGORY = "🔮 QwenVL-Mod"
+    CATEGORY = "⚒️ QwenVL-Mod"
     DEPRECATED = True
     DEV_ONLY = True
 
@@ -1198,7 +1198,7 @@ class AILab_QwenVL_GGUF_Advanced(QwenVLGGUFBase):
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("PROMPT",)
     FUNCTION = "process"
-    CATEGORY = "🔮 QwenVL-Mod"
+    CATEGORY = "⚒️ QwenVL-Mod"
     DEPRECATED = True
     DEV_ONLY = True
 
@@ -1267,6 +1267,6 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "AILab_QwenVL_GGUF": "🧠 QwenVL-Mod (GGUF)",
-    "AILab_QwenVL_GGUF_Advanced": "🧠 QwenVL-Mod Advanced (GGUF)",
+    "AILab_QwenVL_GGUF": "⚒️ QwenVL-Mod (GGUF)",
+    "AILab_QwenVL_GGUF_Advanced": "⚒️ QwenVL-Mod Advanced (GGUF)",
 }

@@ -112,7 +112,7 @@ class AILab_QwenVL_GGUF_PromptEnhancer:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("ENHANCED_OUTPUT",)
     FUNCTION = "process"
-    CATEGORY = "🔮 QwenVL-Mod"
+    CATEGORY = "⚒️ QwenVL-Mod"
     DEPRECATED = True
     DEV_ONLY = True
 
