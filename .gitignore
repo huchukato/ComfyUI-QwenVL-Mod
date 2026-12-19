@@ -99,7 +99,6 @@ node.zip
 # Garage-synced preset mirror
 presets_remote/
 
-# Training artifacts (scripts stay tracked)
-training/data/
-training/out/
+# Local training pipeline (kept untracked)
+training/
 *.safetensors
