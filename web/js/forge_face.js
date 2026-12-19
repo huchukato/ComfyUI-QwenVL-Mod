@@ -1,6 +1,6 @@
 import { app } from "/scripts/app.js";
 import { api } from "/scripts/api.js";
-import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget, fxAutoHeight } from "./forge_ui.js";
+import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget, fxDOMPanel } from "./forge_ui.js";
 
 // Forge face for QwenVL_Unified: a single in-flow DOM body replaces the stock
 // widget stack — same discipline as Pixaroma's faces, but everything stays in
@@ -213,18 +213,13 @@ app.registerExtension({
 
             for (const w of this.widgets ?? []) fxHideWidget(w);
             const face = buildFace(this);
-            const dw = this.addDOMWidget("forge_face", "fxFace", face.root, {
-                serialize: false,
-                hideOnZoom: false,
-            });
-            dw.serializeValue = () => undefined;
+            fxDOMPanel(this, "forge_face", face.root);
             this.__fxFace = face;
             face.sync();
             // Forge look: dark header + body, replacing the family's teal theme.
             this.color = "#181827";
             this.bgcolor = "#10101b";
             this.size[0] = Math.max(this.size[0] ?? 0, 300);
-            fxAutoHeight(this, dw, face.root);
             return ret;
         };
 

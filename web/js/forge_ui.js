@@ -17,22 +17,27 @@ export function injectForgeTheme() {
 }
 
 /**
- * Keep a DOM widget's computedHeight synced to its element, and the node sized
- * to fit. Required on the Classic renderer, which draws the node body from
- * widget heights — without it the panel spills past the node bounds.
+ * Create a DOM widget whose layout height tracks its element, in both
+ * renderers. getMinHeight is the framework's own mechanism (computeLayoutSize
+ * reads it), so Classic and Nodes 2.0 allocate the right space without hacks.
+ * The ResizeObserver re-runs node sizing whenever the element grows/shrinks.
  */
-export function fxAutoHeight(node, widget, el) {
+export function fxDOMPanel(node, name, el) {
+    const widget = node.addDOMWidget(name, "fxPanel", el, {
+        serialize: false,
+        hideOnZoom: false,
+        getMinHeight: () => el.offsetHeight + 8,
+    });
+    try { widget.serializeValue = () => undefined; } catch {}
     const apply = () => {
-        const h = el.offsetHeight + 16;
-        try { widget.computedHeight = h; } catch {}
-        try { widget.computeSize = () => [0, h]; } catch {}
-        const [w, size] = node.computeSize();
-        node.setSize([Math.max(node.size?.[0] ?? 0, w), size]);
+        const size = node.computeSize();
+        node.setSize([Math.max(node.size?.[0] ?? 0, size[0]), size[1]]);
         node.setDirtyCanvas?.(true, true);
     };
     new ResizeObserver(apply).observe(el);
     requestAnimationFrame(apply);
     apply();
+    return widget;
 }
 
 export function fxEl(tag, cls, text) {
