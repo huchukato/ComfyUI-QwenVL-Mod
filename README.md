@@ -18,6 +18,8 @@
 [![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/S6S21U9QDE)
 
+*ComfyUI-QwenVL-Mod evolved into **Qwen Forge** — same node, new forge.*
+
 Qwen Forge turns rough ideas into production prompts. One node — **⚒️ Qwen Forge** — drives Qwen-VL series vision-language models from Alibaba Cloud (including Qwen3-VL and Qwen3.5) over both HF/Transformers and llama.cpp GGUF backends, writes prompts for MiniMax H3, Wan 2.2, LTX 2.3/2.5, Qwen Image/Edit, Krea and PONY, and still does classic image understanding and video analysis.
 
 ## ⚒️ The Qwen Forge node
