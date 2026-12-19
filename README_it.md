@@ -1,7 +1,7 @@
 # **QwenVL-Mod per ComfyUI**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/banner.png" alt="QwenVL-Mod Banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/banner.jpg" alt="QwenVL-Mod Banner" width="100%" />
 </p>
 
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-Custom%20Node-blue?style=for-the-badge&logo=python)](https://github.com/comfyanonymous/ComfyUI)

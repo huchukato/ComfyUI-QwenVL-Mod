@@ -1,7 +1,7 @@
-# **⚒️ Qwen Forge for ComfyUI** *(formerly ComfyUI-QwenVL-Mod)*
+# **⚒️ Qwen Forge for ComfyUI**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/banner.png" alt="QwenVL-Mod Banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/banner.jpg" alt="QwenVL-Mod Banner" width="100%" />
 </p>
 
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-Custom%20Node-blue?style=for-the-badge&logo=python)](https://github.com/comfyanonymous/ComfyUI)
@@ -15,10 +15,10 @@
 
 [![LightningAI](https://pl-bolts-doc-images.s3.us-east-2.amazonaws.com/app-2/studio-badge.svg)](https://lightning.ai/huchukato/environments/comfyui-v0-14-2-wan2-2-qwen3-vl-autoprompt)
 
-[![buy-me-coffees](https://i.imgur.com/3MDbAtw.png)](https://buymeacoffee.com/huchukato)
+[![Deploy ComfyUI-QwenVL-Mod on RunPod](https://raw.githubusercontent.com/huchukato/ComfyUI-Garage/master/img/runpod-mmh3.jpg)](https://get.runpod.io/huchukato-tpl-mmh3?sid1=github)
 
-[![Deploy ComfyUI-QwenVL-Mod on RunPod](https://raw.githubusercontent.com/huchukato/ComfyUI-Garage/master/img/b-mmh3-cu13-r.jpg)](https://get.runpod.io/huchukato-tpl-mmh3?sid1=github)
-[![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm) <a href="https://ko-fi.com/S6S21U9QDE"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="28" alt="ko-fi"></a>
+[![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/S6S21U9QDE)
 
 Qwen Forge turns rough ideas into production prompts. One node — **⚒️ Qwen Forge** — drives Qwen-VL series vision-language models from Alibaba Cloud (including Qwen3-VL and Qwen3.5) over both HF/Transformers and llama.cpp GGUF backends, writes prompts for MiniMax H3, Wan 2.2, LTX 2.3/2.5, Qwen Image/Edit, Krea and PONY, and still does classic image understanding and video analysis.
 
@@ -56,6 +56,9 @@ The assistant applies only a restricted, validated action protocol. Model output
 ## **📰 News & Updates**
 * **2026/12/19**: **v2.13.0 — Qwen Forge Rebrand & Node Consolidation**. [[Update](update.md#version-2130-20261219)]
 > ⚒️ One node to rule them all: `Qwen Forge` replaces the whole family (VL / Advanced / GGUF / Enhancer hidden, workflows still work). Forge face panel on both renderers, `Text ›` styles merged into the preset dropdown (grouped by family), `style_tag` on the face, and H3-style growable image inputs up to 9 references.
+<details>
+<summary>📜 Older releases</summary>
+
 * **2026/10/01**: **v2.10.2 — Livepeer Agent Integration Removed**. [[Update](update.md#version-2102-20261001)]
 > Removed the hackathon-specific render node and external Agent integration after the event ended.
 * **2026/09/22**: **v2.8.14 — Removed Duplicate Livepeer Node**. [[Update](update.md#version-2814-20260922)]
@@ -259,6 +262,8 @@ The assistant applies only a restricted, validated action protocol. Model output
 
 [![QwenVL_V1.0.0r](https://github.com/1038lab/ComfyUI-QwenVL/blob/main/example_workflows/QWenVL.jpg)](https://github.com/1038lab/ComfyUI-QwenVL/blob/main/example_workflows/QWenVL.json)
 
+</details>
+
 ## **✨ Features**
 
 [![Multimodal](https://img.shields.io/badge/Multimodal-Image%20%7C%20Video%20%7C%20Text-purple?style=flat-square)](https://github.com/huchukato/ComfyUI-QwenVL-Mod)
@@ -269,11 +274,12 @@ The assistant applies only a restricted, validated action protocol. Model output
 [![Caching](https://img.shields.io/badge/Caching-Smart%20%7C%20Persistent-yellow?style=flat-square)](https://github.com/huchukato/ComfyUI-QwenVL-Mod)
 [![Bypass](https://img.shields.io/badge/Bypass-Prompt%20Persistence-green?style=flat-square)](https://github.com/huchukato/ComfyUI-QwenVL-Mod)
 
-* **Standard & Advanced Nodes**: Includes a simple QwenVL node for quick use and a QwenVL (Advanced) node with fine-grained control over generation.  
-* **Prompt Enhancers**: Dedicated text-only prompt enhancers for both HF and GGUF backends.  
-* **Preset & Custom Prompts**: Choose from a list of convenient preset prompts or write your own for full control. Custom prompts now combine with preset templates for enhanced flexibility.  
+* **One node, both backends**: `⚒️ Qwen Forge` picks HF/Transformers or llama.cpp GGUF from the model dropdown (`HF:` / `GGUF:` prefixes) — the Forge face panel renders identically on Classic and Nodes 2.0.
+* **Preset & Custom Prompts**: Family-grouped preset dropdown (MiniMax H3, Wan 2.2, LTX, Qwen, Krea, PONY, IMG) plus `Text ›` enhancer styles; your idea text always combines with the preset template.  
+* **Growable references**: Up to 9 image inputs (MiniMax-H3-style auto-grow) + video — `<Picture N>` tags line up with the core H3 Reference-to-Video node.
+* **Camera & style tags**: `camera_tag` (19 movements) and `style_tag` (12 visual styles) inject directives into the generated prompt.
 * **Smart Prompt Caching**: Automatic caching system prevents regeneration of identical prompts, dramatically improving performance for repeated inputs. Cache persists across ComfyUI restarts.  
-* **🎛️ Bypass Mode**: New `bypass_mode` parameter allows maintaining previously generated prompts without regeneration. Generate once, then enable bypass mode to preserve prompts while changing inputs. Zero resource usage in bypass mode.  
+* **🎛️ Keep Last Prompt**: `keep_last_prompt` returns the previously generated prompt without regenerating — zero resource usage when you only tweak inputs.  
 * **Fixed Seed Mode**: Set seed = 1 to ignore image/video changes and maintain consistent prompts regardless of media variations. Perfect for stable workflow outputs.  
 * **WAN 2.2 Integration**: Specialized prompts for WAN 2.2 I2V (image-to-video) and T2V (text-to-video) generation with professional cinematography specifications and cinematic timeline structure. I2V preset prioritized for faster workflow access.  
 * **Professional Cinematography**: All WAN 2.2 presets include comprehensive technical specifications - light sources, shot types, lens specifications, camera movements, and color tone requirements for professional video generation.  
@@ -282,7 +288,7 @@ The assistant applies only a restricted, validated action protocol. Model output
 * **Free Abliterated Models**: Default models include token-free uncensored options (Qwen3-4B-abliterated-TIES, Qwen3-8B-abliterated-TIES) for immediate accessibility.  
 * **Multi-Model Support**: Easily switch between various official Qwen-VL models with smart 4B-first ordering for VRAM efficiency.  
 * **Automatic Model Download**: Models are downloaded automatically on first use.  
-* **Smart Quantization**: Balance VRAM and performance with 4-bit, 8-bit, and FP16 options. 8-bit quantization enabled by default for optimal accessibility.  
+* **Quantization paths**: HF runs stable FP16; quantized models live on the GGUF backend (`install_gguf_backend.py` picks the right prebuilt llama-cpp wheel for your OS/CUDA/Python).  
 * **Optimized Attention**: Clean attention pipeline with Flash Attention 2 support and stable SDPA fallback. No complex patching that could interfere with model output.  
 * **Hardware-Aware**: Automatically detects GPU capabilities and prevents errors with incompatible models (e.g., FP8).  
 * **Reproducible Generation**: Use the seed parameter to get consistent outputs, with Fixed Seed Mode for ultimate stability.  
@@ -329,32 +335,25 @@ See [Flash Attention 2 section](#-flash-attention-2-performance-boost) for detai
 
 ## **🧭 Node Overview**
 
-### **Transformers (HF) Nodes**
-- **QwenVL**: Quick vision-language inference (image/video + preset/custom prompts).  
-- **QwenVL (Advanced)**: Full control over sampling, device, and performance settings.  
-- **QwenVL Prompt Enhancer**: Text-only prompt enhancement (supports both Qwen3 text models and QwenVL models in text mode).  
+- **⚒️ Qwen Forge**: the single node — vision-language inference (up to 9 images + video), family-grouped presets, `Text ›` enhancer styles, camera/style tags, and the Forge face panel on both Classic and Nodes 2.0 renderers. Picks HF or GGUF from the model dropdown.
+- **⚒️ Qwen Forge Utils**: Story Split and VRAM Cleanup helpers under `⚒️ QwenVL-Mod/Utils`.
+- The old family nodes (QwenVL / Advanced / GGUF / Prompt Enhancer / LoadMedia) are deprecated and hidden from the menu — saved workflows keep working unchanged.
 
-### **GGUF (llama.cpp) Nodes**
-- **QwenVL (GGUF)**: GGUF vision-language inference.  
-- **QwenVL (GGUF Advanced)**: Extended GGUF controls (context, GPU layers, etc.).  
-- **QwenVL Prompt Enhancer (GGUF)**: GGUF text-only prompt enhancement.  
+## **🧩 GGUF backend (llama.cpp)**
 
-## **🧩 GGUF Nodes (llama.cpp backend)**
+GGUF models run on `llama-cpp-python` instead of Transformers — quantized weights, lower VRAM, often faster.
 
-This repo includes **GGUF** nodes powered by `llama-cpp-python` (separate from the Transformers-based nodes).
-
-- **Nodes**: `QwenVL (GGUF)`, `QwenVL (GGUF Advanced)`, `QwenVL Prompt Enhancer (GGUF)`
+- **Easy install**: run `python install_gguf_backend.py` — it detects your OS/CUDA/Python and installs the matching prebuilt wheel with vision support (`Qwen3VLChatHandler` / `Qwen25VLChatHandler`).
 - **Model folder** (default): `ComfyUI/models/llm/GGUF/` (configurable via `gguf_models.json`)
-- **Vision requirement**: install a vision-capable `llama-cpp-python` wheel that provides `Qwen3VLChatHandler` / `Qwen25VLChatHandler`  
-  See [llama-cpp-python install guide](https://github.com/abetlen/llama-cpp-python)
+- Select a `GGUF:` prefixed entry in the model dropdown to use it.
 
 ## **🗂️ Config Files**
 
 - **HF models**: `hf_models.json`  
-  - `hf_vl_models`: vision-language models (used by QwenVL nodes).  
-  - `hf_text_models`: text-only models (used by Prompt Enhancer).  
+  - `hf_vl_models`: vision-language models.  
+  - `hf_text_models`: text-only models (used by `Text ›` enhancer styles).  
 - **GGUF models**: `gguf_models.json`  
-- **System prompts**: `presets/*.json` — one file per family (VL presets + prompt-enhancer styles); a user-created `AILab_System_Prompts.json` is still honored as an overlay.  
+- **System prompts**: `presets/*.json` — one file per family (VL presets + `Text ›` styles); a user-created `AILab_System_Prompts.json` is still honored as an overlay.  
 
 ## **📥 Download Models**
 
@@ -400,44 +399,39 @@ The models will be automatically downloaded on first use. If you prefer to downl
 
 ### **Basic Usage**
 
-1. Add the **"QwenVL"** node from the 🧪AILab/QwenVL category.  
-2. Select the **model\_name** you wish to use.  
-3. Connect an image or video (image sequence) source to the node.  
-4. Write your prompt using the preset or custom field.  
-5. Run the workflow.
+1. Add the **"⚒️ Qwen Forge"** node from the `⚒️ QwenVL-Mod` category.  
+2. Select the **model** — `HF:` prefix runs Transformers, `GGUF:` runs llama.cpp.  
+3. Connect image and/or video sources — image slots auto-grow up to 9.  
+4. Pick a preset (or a `Text ›` style), write your idea in the prompt field, optionally set camera/style tags.  
+5. Run the workflow — `PROMPT` output feeds straight into MiniMax H3, Wan 2.2, LTX or image models.
 
-### **Advanced Usage**
+### **Advanced**
 
-For more control, use the **"QwenVL (Advanced)"** node. This gives you access to detailed generation parameters like temperature, top\_p, beam search, and device selection.
+Open the **Advanced** section on the node face for `frame_count`, `max_tokens`, `keep_model_loaded`, `keep_last_prompt` and `passthrough` — everything else lives on the face row.
 
 ## **⚙️ Parameters**
 
-| Parameter | Description | Default | Range | Node(s) |
-| :---- | :---- | :---- | :---- | :---- |
-| **model\_name** | The Qwen-VL model to use. | Qwen3-VL-4B-Instruct | \- | Standard & Advanced |
-| **quantization** | On-the-fly quantization. Ignored for pre-quantized models (e.g., FP8). | 8-bit (Balanced) | 4-bit, 8-bit, None | Standard & Advanced |
-| **preset\_prompt** | A selection of pre-defined prompts for common tasks. | "Describe this..." | Any text | Standard & Advanced |
-| **custom\_prompt** | Overrides the preset prompt if provided. |  | Any text | Standard & Advanced |
-| **max\_tokens** | Maximum number of new tokens to generate. | 1024 | 64-2048 | Standard & Advanced |
-| **keep\_model\_loaded** | Keep the model in VRAM for faster subsequent runs. | True | True/False | Standard & Advanced |
-| **seed** | A seed for reproducible results. | 1 | 1 \- 2^64-1 | Standard & Advanced |
-| **temperature** | Controls randomness. Higher values \= more creative. (Used when num\_beams is 1). | 0.6 | 0.1-1.0 | Advanced Only |
-| **top\_p** | Nucleus sampling threshold. (Used when num\_beams is 1). | 0.9 | 0.0-1.0 | Advanced Only |
-| **num\_beams** | Number of beams for beam search. \> 1 disables temperature/top\_p sampling. | 1 | 1-10 | Advanced Only |
-| **repetition\_penalty** | Discourages repeating tokens. | 1.2 | 0.0-2.0 | Advanced Only |
-| **frame\_count** | Number of frames to sample from the video input. | 16 | 1-64 | Advanced Only |
-| **device** | Override automatic device selection. | auto | auto, cuda, cpu | Advanced Only |
-| **attention_mode** | Attention backend for performance optimization. | auto | auto, flash_attention_2, sdpa | Standard & Advanced |
+| Parameter | Description | Default |
+| :---- | :---- | :---- |
+| **model\_name** | `HF:` / `GGUF:` prefixed — the prefix picks the backend. | HF: Qwen3-VL-4B-Instruct |
+| **preset\_prompt** | Family-grouped presets + `Text ›` enhancer styles. | Describe this… |
+| **camera\_tag** | 19 camera-movement directives injected into the prompt. | None |
+| **style\_tag** | 12 visual-style directives (ANIME, PHOTOREALISTIC, NOIR…). | None |
+| **prompt** | Your idea — combines with the preset template, never replaced. |  |
+| **seed** | Reproducible results; `1` = fixed seed. | 1 |
+| **duration** | Clip length for duration-aware presets (MiniMax/LTX/Wan). | 5s |
+| **frame\_count** | Frames sampled from the video input. | 16 (1-64) |
+| **max\_tokens** | Maximum new tokens generated. | 8192 |
+| **keep\_model\_loaded** | Keep the model in VRAM between runs. | False |
+| **keep\_last\_prompt** | Return the last generated prompt without regenerating. | False |
+| **passthrough** | Skip model loading entirely, return the prompt as-is. | False |
+| **image…image9** | Growable image inputs — one empty slot always stays at the end. |  |
+| **video** | Video frames input. |  |
 
-### **💡 Quantization Options**
+### **💡 Quantization**
 
-| Mode | Precision | Memory Usage | Speed | Quality | Recommended For |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| None (FP16) | 16-bit Float | High | Fastest | Best | High VRAM GPUs (16GB+) |
-| 8-bit (Balanced) | 8-bit Integer | Medium | Fast | Very Good | Balanced performance (8GB+) |
-| 4-bit (VRAM-friendly) | 4-bit Integer | Low | Slower\* | Good | Low VRAM GPUs (\<8GB) |
-
-\* **Note on 4-bit Speed**: 4-bit quantization significantly reduces VRAM usage but may result in slower performance on some systems due to the computational overhead of real-time dequantization.
+- **HF backend**: runs FP16 for stable quality — pick the `-FP8` HF variants for pre-quantized weights.
+- **GGUF backend**: quantized GGUF files (Q4_K_M, Q8_0…) — lower VRAM, installed via `install_gguf_backend.py`.
 
 ### **⚡ Attention Mode Options**
 
@@ -459,7 +453,7 @@ For more control, use the **"QwenVL (Advanced)"** node. This gives you access to
 | :---- | :---- |
 | **Model Choice** | For most users, Qwen3-VL-4B-Instruct is a great starting point. If you have a 40-series GPU, try the \-FP8 version for better performance. |
 | **Memory Mode** | Keep keep\_model\_loaded enabled (True) for the best performance if you plan to run the node multiple times. Disable it only if you are running out of VRAM for other nodes. |
-| **Quantization** | Start with the default 8-bit. If you have plenty of VRAM (\>16GB), switch to None (FP16) for the best speed and quality. If you are low on VRAM, use 4-bit. |
+| **Quantization** | HF models run FP16 — pick `-FP8` HF variants or a GGUF file (Q4_K_M…) when VRAM is tight. |
 | **Performance** | The first time a model is loaded with a specific quantization, it may be slow. Subsequent runs (with keep\_model\_loaded enabled) will be much faster. |
 | **Attention Mode** | Use "flash_attention_2" for 2-3x speedup if you have compatible GPU. Otherwise use "auto" for automatic selection. |
 
@@ -480,13 +474,12 @@ This integration includes support for **Flash Attention 2**, a cutting-edge atte
 ### **🎯 How to Use**
 
 1. **Install Flash Attention 2** (see [Installation](#-optional-flash-attention-2-installation))
-2. **Select "flash_attention_2"** in the `attention_mode` parameter
-3. **Run your workflow** - the system automatically applies the optimization
+2. **Run your workflow** — the node's `auto` attention mode picks Flash Attention 2 when available, SDPA otherwise (the `attention_mode` selector lives on the deprecated Advanced node).
 
 ### **🔧 Technical Details**
 
 - **Implementation**: Uses optimized attention kernels for better memory efficiency
-- **Compatibility**: Works with all quantization modes (4-bit, 8-bit, FP16)
+- **Compatibility**: Works with the HF backend
 - **Integration**: Seamlessly integrates with existing workflows
 - **Fallback**: Automatically falls back to SDPA if Flash Attention 2 is not available
 
@@ -526,8 +519,8 @@ This enhanced version includes specialized prompts for **WAN 2.2** video generat
 
 | Prompt Type | Use Case | Input | Output | Location |
 |:---|:---|:---|:---|:---|
-| **🍿 Wan 2.2 I2V** | Image-to-Video | Image + Text | 5-second cinematic timeline | QwenVL nodes |
-| **🍿 Wan 2.2 T2V** | Text-to-Video | Text only | 5-second cinematic timeline | Prompt Enhancer nodes |
+| **🍿 Wan 2.2 I2V** | Image-to-Video | Image + Text | 5-second cinematic timeline | Qwen Forge |
+| **🍿 Wan 2.2 T2V** | Text-to-Video | Text only | 5-second cinematic timeline | `Text ›` style |
 
 ### **⚡ Features**
 
@@ -550,8 +543,8 @@ This enhanced version includes specialized prompts for **WAN 2.2** video generat
 
 ### **🔧 Usage**
 
-1. **For I2V**: Use "🍿 Wan 2.2 I2V" preset in QwenVL nodes with image input
-2. **For T2V**: Use "🍿 Wan 2.2 T2V" style in Prompt Enhancer nodes with text only
+1. **For I2V**: Use "🍿 Wan 2.2 I2V" preset in Qwen Forge with image input
+2. **For T2V**: Use "🍿 Wan 2.2 T2V" `Text ›` style in Qwen Forge with text only
 3. **For Storyboard**: Use "🍿 Wan Extended Storyboard" for seamless scene continuity
 4. **For General Video**: Use "🎥 Wan Cinematic Video" for professional single-scene descriptions
 
@@ -571,8 +564,8 @@ This version includes new specialized presets for **LTX 2.3** video generation, 
 
 | Prompt Type | Use Case | Input | Output | Location |
 |:---|:---|:---|:---|:---|
-| **🎥 LTX 2.3 NSFW I2V** | Image-to-Video | Image + Text | Description of changes | QwenVL nodes |
-| **🎥 LTX 2.3 NSFW T2V** | Text-to-Video | Text only | Complete scene description | Prompt Enhancer nodes |
+| **🎥 LTX 2.3 NSFW I2V** | Image-to-Video | Image + Text | Description of changes | Qwen Forge |
+| **🎥 LTX 2.3 NSFW T2V** | Text-to-Video | Text only | Complete scene description | `Text ›` style |
 
 ### **⚡ Features**
 
@@ -591,8 +584,8 @@ A woman in a red dress walks slowly through a sunlit garden, her hands gently br
 
 ### **🔧 Usage**
 
-1. **For I2V**: Use "🎥 LTX 2.3 NSFW I2V" preset in QwenVL nodes with image input
-2. **For T2V**: Use "🎥 LTX 2.3 NSFW T2V" style in Prompt Enhancer nodes with text only
+1. **For I2V**: Use "🎥 LTX 2.3 NSFW I2V" preset in Qwen Forge with image input
+2. **For T2V**: Use "🎥 LTX 2.3 NSFW T2V" `Text ›` style in Qwen Forge with text only
 3. **Prompting Guide**: Follow Core Actions, Visual Details, Audio for optimal results
 
 ### **🎨 Best Practices**
@@ -605,7 +598,7 @@ A woman in a red dress walks slowly through a sunlit garden, her hands gently br
 
 ## **🗺️ Roadmap**
 
-### **✅ Completed (v2.0.7)**
+### **✅ Completed**
 
 * ✅ Support for Qwen3-VL models.  
 * ✅ GGUF backend support for faster inference.  
