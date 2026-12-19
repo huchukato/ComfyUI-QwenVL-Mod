@@ -820,7 +820,8 @@ class QwenVLGGUFBase:
                 print(f"[QwenVL] Tokens: completion={completion_tokens}, time={elapsed:.2f}s, speed={tok_s:.2f} tok/s")
 
         content = (result.get("choices") or [{}])[0].get("message", {}).get("content", "")
-        cleaned = clean_model_output(str(content or ""), OutputCleanConfig(mode="text"))
+        cleaned = clean_model_output(str(content or ""), OutputCleanConfig(
+            mode="text", strip_json_wrappers=response_format is None))
         return cleaned.strip()
 
     def run(
