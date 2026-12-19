@@ -157,6 +157,7 @@ function buildFace(node) {
     // ── duration segments + frame count ────────────────────────────
     const segRow = fxEl("div", "fx-face-head");
     const durW = findWidget(node, "duration");
+    const frameW = findWidget(node, "frame_count");
     if (durW?.options?.values) {
         const seg = fxEl("div", "fx-seg");
         const paint = () => {
