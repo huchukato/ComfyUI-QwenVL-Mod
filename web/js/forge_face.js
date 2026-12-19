@@ -8,7 +8,7 @@ import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget, fxDOMPanel } from
 // Widgets stay alive underneath (hidden) so workflows serialize unchanged.
 
 const FACE_NODES = new Set(["QwenVL_Unified"]);
-const ADVANCED = ["max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
+const ADVANCED = ["frame_count", "max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
 
 function findWidget(node, name) {
     return node.widgets?.find((w) => w.name === name);
@@ -114,14 +114,6 @@ function buildFace(node) {
         }
         syncs.push(paint);
         segRow.append(seg);
-    }
-    const frameW = findWidget(node, "frame_count");
-    if (frameW) {
-        const f = fxEl("input", "fx-field fx-face-seed");
-        f.type = "number";
-        f.title = "frame_count";
-        bind(frameW, f, () => Number(f.value), (v) => { f.value = v; });
-        segRow.append(f);
     }
     root.append(segRow);
 
@@ -230,7 +222,7 @@ app.registerExtension({
             // Forge look: dark header + body, replacing the family's teal theme.
             this.color = "#181827";
             this.bgcolor = "#10101b";
-            this.size[0] = Math.max(this.size[0] ?? 0, 300);
+            this.size[0] = Math.max(this.size[0] ?? 0, 430);
             return ret;
         };
 

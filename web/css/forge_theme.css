@@ -242,7 +242,7 @@ input[type="number"].fx-field {
 .fx-face {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
     box-sizing: border-box;
     padding: 6px 4px;
     color: var(--fx-text);
@@ -279,7 +279,7 @@ input[type="number"].fx-field {
 .fx-face-label {
     color: var(--fx-accent);
     font: 700 11px/1 var(--fx-font);
-    margin-top: 2px;
+    margin-top: 6px;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     display: flex;
