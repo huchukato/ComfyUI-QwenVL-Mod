@@ -1,7 +1,7 @@
 # **⚒️ Qwen Forge for ComfyUI**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/banner.jpg" alt="QwenVL-Mod Banner" width="100%" />
+  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/forge_evolution.jpeg" alt="Qwen Forge — evolved from QwenVL-Mod" width="100%" />
 </p>
 
 [![ComfyUI](https://img.shields.io/badge/ComfyUI-Custom%20Node-blue?style=for-the-badge&logo=python)](https://github.com/comfyanonymous/ComfyUI)
@@ -19,10 +19,6 @@
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/S6S21U9QDE)
 
 *ComfyUI-QwenVL-Mod evolved into **Qwen Forge** — same node, new forge.*
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/forge_evolution.jpeg" alt="QwenVL-Mod evolved into Qwen Forge" width="100%" />
-</p>
 
 Qwen Forge turns rough ideas into production prompts. One node — **⚒️ Qwen Forge** — drives Qwen-VL series vision-language models from Alibaba Cloud (including Qwen3-VL and Qwen3.5) over both HF/Transformers and llama.cpp GGUF backends, writes prompts for MiniMax H3, Wan 2.2, LTX 2.3/2.5, Qwen Image/Edit, Krea and PONY, and still does classic image understanding and video analysis.
 
