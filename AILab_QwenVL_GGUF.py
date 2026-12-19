@@ -1094,6 +1094,8 @@ class AILab_QwenVL_GGUF(QwenVLGGUFBase):
     RETURN_NAMES = ("RESPONSE",)
     FUNCTION = "process"
     CATEGORY = "🔮 QwenVL-Mod"
+    DEPRECATED = True
+    DEV_ONLY = True
 
     def process(
         self,
@@ -1190,6 +1192,8 @@ class AILab_QwenVL_GGUF_Advanced(QwenVLGGUFBase):
     RETURN_NAMES = ("RESPONSE",)
     FUNCTION = "process"
     CATEGORY = "🔮 QwenVL-Mod"
+    DEPRECATED = True
+    DEV_ONLY = True
 
     def process(
         self,

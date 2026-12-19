@@ -1293,6 +1293,8 @@ class AILab_QwenVL(QwenVLBase):
     RETURN_NAMES = ("RESPONSE",)
     FUNCTION = "process"
     CATEGORY = "🔮 QwenVL-Mod"
+    DEPRECATED = True
+    DEV_ONLY = True
 
     def process(self, model_name, quantization, preset_prompt, camera_tag, prompt, attention_mode, max_tokens, keep_model_loaded, seed, keep_last_prompt=False, passthrough=False, image=None, image2=None, image3=None, video=None, frame_count=16, duration=DEFAULT_DURATION):
         return self.run(model_name, quantization, preset_prompt, prompt, image, image2, frame_count, max_tokens, 0.6, 0.9, 1, 1.2, seed, keep_model_loaded, attention_mode, False, "auto", keep_last_prompt, camera_tag, video=video, passthrough=passthrough, duration=duration, image3=image3)
@@ -1344,6 +1346,8 @@ class AILab_QwenVL_Advanced(QwenVLBase):
     RETURN_NAMES = ("RESPONSE",)
     FUNCTION = "process"
     CATEGORY = "🔮 QwenVL-Mod"
+    DEPRECATED = True
+    DEV_ONLY = True
 
     def process(self, model_name, quantization, attention_mode, use_torch_compile, device, preset_prompt, camera_tag, prompt, max_tokens, temperature, top_p, num_beams, repetition_penalty, keep_model_loaded, seed, keep_last_prompt, passthrough=False, image=None, image2=None, image3=None, video=None, frame_count=16, duration=DEFAULT_DURATION):
         return self.run(model_name, quantization, preset_prompt, prompt, image, image2, frame_count, max_tokens, temperature, top_p, num_beams, repetition_penalty, seed, keep_model_loaded, attention_mode, use_torch_compile, device, keep_last_prompt, camera_tag, video=video, passthrough=passthrough, duration=duration, image3=image3)

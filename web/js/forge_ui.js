@@ -24,9 +24,8 @@ export function injectForgeTheme() {
 export function fxAutoHeight(node, widget, el) {
     const apply = () => {
         const h = el.offsetHeight + 16;
-        widget.computedHeight = h;
-        widget.height = h;
-        widget.computeSize = () => [0, h];
+        try { widget.computedHeight = h; } catch {}
+        try { widget.computeSize = () => [0, h]; } catch {}
         const [w, size] = node.computeSize();
         node.setSize([Math.max(node.size?.[0] ?? 0, w), size]);
         node.setDirtyCanvas?.(true, true);
