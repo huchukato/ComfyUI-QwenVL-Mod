@@ -1,6 +1,6 @@
 [project]
 name = "ComfyUI-QwenVL-Mod"
-description = "Enhanced QwenVL node with MiniMax H3 loop mode and presets, multilingual prompt generation, camera & style tag dropdowns, Pony prompt converter, Qwen 3.8 uncensored models, GGUF backend, LTX 2.3/2.5 FL2VA and audio-input music video presets, and local model discovery for professional multimodal video workflows."
+description = "Qwen Forge turns rough ideas into production prompts — vision-language prompt generation for MiniMax H3 (R2VA/FL2VA), Wan 2.2, LTX 2.3/2.5, Qwen Image/Edit, Krea and PONY, family-grouped presets, camera & style tags, HF + GGUF backends, multilingual output and local model discovery."
 version = "2.12.17"
 license = {file = "LICENSE"}
 dependencies = ["transformers", "torch", "huggingface-hub", "hf_xet", "psutil", "numpy", "Pillow", "opencv-python", "bitsandbytes", "accelerate"]
@@ -13,4 +13,3 @@ PublisherId = "huchukato"
 DisplayName = "Qwen Forge — Enhanced Vision-Language"
 Icon = "https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/icon.png"
 Banner = "https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/banner.png"
-Category = "video"
