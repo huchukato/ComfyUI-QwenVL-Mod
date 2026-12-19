@@ -220,8 +220,9 @@ app.registerExtension({
             dw.serializeValue = () => undefined;
             this.__fxFace = face;
             face.sync();
-            // Dark body over the family's tinted bg, and a sane minimum width.
-            if (!this.bgcolor || this.bgcolor === "#134e4a") this.bgcolor = "#10101b";
+            // Forge look: dark header + body, replacing the family's teal theme.
+            this.color = "#181827";
+            this.bgcolor = "#10101b";
             this.size[0] = Math.max(this.size[0] ?? 0, 300);
             fxAutoHeight(this, dw, face.root);
             return ret;

@@ -23,7 +23,7 @@ export function injectForgeTheme() {
  */
 export function fxAutoHeight(node, widget, el) {
     const apply = () => {
-        const h = el.offsetHeight + 6;
+        const h = el.offsetHeight + 16;
         widget.computedHeight = h;
         widget.height = h;
         widget.computeSize = () => [0, h];
