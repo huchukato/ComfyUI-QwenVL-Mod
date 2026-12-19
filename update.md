@@ -1,5 +1,14 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.12.17 (2026/12/19)
+
+- New Forge face on `QwenVL Unified (HF / GGUF)`: the node's stock widgets are replaced by a single in-flow custom panel (model + seed, preset + camera tag, idea textarea, duration segments, prompt output, Re-roll / Copy / Free VRAM / Generate bar, collapsible Advanced section). Works on both the Classic and Nodes 2.0 renderers; Generate runs the model directly from the node when no media inputs are wired, or queues the graph when they are.
+- Collapsible Advanced sections (Forge theme) on `QwenVL Unified Advanced` and `QwenVL Unified Prompt Enhancer`: generation and backend knobs tucked away, the common controls stay on top.
+- Legacy nodes (`QwenVL-Mod`, `Advanced`, GGUF variants, separate Prompt Enhancers) are now flagged deprecated and hidden from the Add Node menu — existing workflows that contain them keep working.
+- Utility nodes (Load Media, Story Split, VRAM Cleanup) merged into the single 🔮 QwenVL-Mod folder under Utils.
+- `llama-cpp-python` removed from the published dependencies (matching requirements.txt): it builds from source on clean environments and made automated installs fail; GGUF users keep installing it manually per docs/GGUF_MANUAL_INSTALL.md.
+
+
 ## Version 2.12.16 (2026/12/11)
 
 - The literal `[TAG]` marker from `style_tag` no longer leaks into the enhanced prompt: it stays in the rewrite directive toward the VL (where it belongs), but is stripped from the final output on both HF and GGUF enhancers — diffusion models get clean natural-language prompts (e.g. `[ANIME] A vibrant...` becomes `A vibrant...`).
