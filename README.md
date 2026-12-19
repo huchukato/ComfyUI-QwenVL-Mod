@@ -37,6 +37,13 @@ One node does it all — pick the backend from the model dropdown (`HF:` / `GGUF
   <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/s03.png" width="33%" />
 </p>
 
+Same node, before and after the Forge face:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/old_nodes.png" width="42%" />
+  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/s01.png" width="52%" />
+</p>
+
 The old family nodes (QwenVL / Advanced / GGUF / Prompt Enhancer / LoadMedia) are deprecated and hidden — saved workflows keep working. Utils (Story Split, VRAM Cleanup) live under `⚒️ QwenVL-Mod/Utils`.
 
 ## Qwen Workflow Chat
