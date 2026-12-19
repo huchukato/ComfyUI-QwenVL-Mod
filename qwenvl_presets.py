@@ -191,7 +191,7 @@ def _load_sections():
     return vl_entries, text_entries, translation_prompt
 
 
-_GROUP_ORDER = ("LTX ›", "MiniMax ›", "QWEN ›", "PONY ›", "Wan22 ›", "IMG ›", "VID ›")
+_GROUP_ORDER = ("LTX ›", "MiniMax ›", "QWEN ›", "KREA ›", "PONY ›", "Wan22 ›", "IMG ›", "VID ›")
 
 def _group_key(name):
     for i, prefix in enumerate(_GROUP_ORDER):
