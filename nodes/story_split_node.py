@@ -18,6 +18,9 @@ class StorySplitNode:
             "optional": {
                 "auto_split": ("BOOLEAN", {"default": True}),
                 "custom_delimiter": ("STRING", {"multiline": False, "default": ""}),
+            },
+            "hidden": {
+                "unique_id": "UNIQUE_ID",
             }
         }
     
@@ -26,12 +29,13 @@ class StorySplitNode:
     FUNCTION = "split_story"
     CATEGORY = "🔮 QwenVL-Mod/Utils"
     
-    def split_story(self, text, auto_split=True, custom_delimiter=""):
+    def split_story(self, text, auto_split=True, custom_delimiter="", unique_id=None):
         """
         Split story text into 4 prompts
         """
         if not text:
-            return ("", "", "", "", "Empty input")
+            return {"ui": {"split_prompts": ["", "", "", ""], "debug": "Empty input"},
+                    "result": ("", "", "", "", "Empty input")}
         
         text = text.strip()
         
@@ -67,13 +71,16 @@ class StorySplitNode:
         # Debug info
         debug = f"Found {len(prompts)} parts, cleaned to {len(clean_prompts)} prompts"
         
-        return (
-            result_prompts[0], 
-            result_prompts[1], 
-            result_prompts[2], 
-            result_prompts[3], 
-            debug
-        )
+        return {
+            "ui": {"split_prompts": result_prompts, "debug": debug},
+            "result": (
+                result_prompts[0],
+                result_prompts[1],
+                result_prompts[2],
+                result_prompts[3],
+                debug
+            )
+        }
 
 # Node mapping for ComfyUI
 NODE_CLASS_MAPPINGS = {
