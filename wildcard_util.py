@@ -6,6 +6,44 @@ __wildcard__ tokens. Returns the input unchanged when TagForge is absent.
 
 import re
 import sys
+from pathlib import Path
+
+
+def _loader_from_file():
+    """Locate any *tagforge* folder inside ComfyUI's custom_nodes dirs and load
+    its py/wildcards.py directly — covers installs whose module name or lazy
+    imports keep WildcardLoader out of sys.modules."""
+    try:
+        import types
+        import importlib.util
+        import folder_paths
+        for cn_dir in folder_paths.get_folder_paths("custom_nodes"):
+            base = Path(cn_dir)
+            if not base.is_dir():
+                continue
+            for child in base.iterdir():
+                if not (child.is_dir() and "tagforge" in child.name.lower()):
+                    continue
+                pkg_path = child / "py"
+                if not (pkg_path / "wildcards.py").exists():
+                    continue
+                pkg_name = child.name + ".py"
+                if pkg_name not in sys.modules:
+                    pkg = types.ModuleType(pkg_name)
+                    pkg.__path__ = [str(pkg_path)]
+                    sys.modules[pkg_name] = pkg
+                mod_name = pkg_name + ".wildcards"
+                if mod_name not in sys.modules:
+                    spec = importlib.util.spec_from_file_location(mod_name, pkg_path / "wildcards.py")
+                    mod = importlib.util.module_from_spec(spec)
+                    sys.modules[mod_name] = mod
+                    spec.loader.exec_module(mod)
+                loader = getattr(sys.modules[mod_name], "WildcardLoader", None)
+                if loader is not None:
+                    return loader
+    except Exception:
+        pass
+    return None
 
 
 def wildcard_loader():
@@ -16,18 +54,7 @@ def wildcard_loader():
                 return mod.WildcardLoader
     except Exception:
         pass
-    try:
-        import importlib
-        for name in ("ComfyUI-TagForge.py.wildcards", "ComfyUI_TagForge.py.wildcards", "comfyui_tagforge.py.wildcards"):
-            try:
-                module = importlib.import_module(name)
-                if hasattr(module, "WildcardLoader"):
-                    return module.WildcardLoader
-            except Exception:
-                continue
-    except Exception:
-        pass
-    return None
+    return _loader_from_file()
 
 
 def expand_wildcard_tokens(text):
