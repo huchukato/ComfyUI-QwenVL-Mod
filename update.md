@@ -1,5 +1,15 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.13.0 (2026/12/19)
+
+- **Qwen Forge**: the pack consolidates into a single node — `QwenVL Unified` is now displayed as **Qwen Forge** (registry DisplayName: "Qwen Forge — Enhanced Vision-Language"); new ⚒️ icon on nodes and the Add Node folder.
+- **Prompt Enhancer merged in**: all text-to-text styles are selectable in the `preset_prompt` dropdown as `Text ›` entries (Enhance, Refine, Artistic Style, Creative Rewrite, Detailed Visual, Technical Specs, plus LTX/MiniMax/QWEN/KREA/PONY/Wan22 text presets); the separate Unified Prompt Enhancer and Unified Advanced nodes are now hidden/deprecated — existing workflows keep working.
+- **Preset groups**: the face preset dropdown groups entries by model family (optgroup), and KREA presets sort with the other families instead of the generics.
+- **`style_tag` on the face**: the [ANIME]/[PHOTOREALISTIC]/[NOIR]… tag row lives next to camera_tag and injects its style directive into the generated prompt (works with Generate in-place too).
+- **Growable image inputs, MiniMax-H3 style**: `Qwen Forge` starts with a single `image` slot — connecting it spawns `image2`, then `image3`… up to 9 references, matching the core MiniMax H3 Reference-to-Video node so `<Picture N>` tags line up on both nodes. `video` always stays the last input; both HF and GGUF backends process the extra images.
+- Opening the Advanced section no longer snaps the node width back to minimum.
+
+
 ## Version 2.12.17 (2026/12/19)
 
 - New Forge face on `QwenVL Unified (HF / GGUF)`: the node's stock widgets are replaced by a single in-flow custom panel (model + seed, preset + camera tag, idea textarea, duration segments, prompt output, Re-roll / Copy / Free VRAM / Generate bar, collapsible Advanced section). Works on both the Classic and Nodes 2.0 renderers; Generate runs the model directly from the node when no media inputs are wired, or queues the graph when they are.
