@@ -368,6 +368,6 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "QwenVL_Unified": "⚒️ QwenVL Unified (HF / GGUF)",
-    "QwenVL_Unified_Advanced": "⚒️ QwenVL Unified Advanced (HF / GGUF)",
+    "QwenVL_Unified": "⚒️ QwenVL Forge",
+    "QwenVL_Unified_Advanced": "⚒️ QwenVL Forge Advanced",
 }
