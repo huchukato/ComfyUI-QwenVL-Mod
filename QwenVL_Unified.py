@@ -74,7 +74,7 @@ def _combined_model_list():
     return models
 
 
-PREFERRED_GGUF_DEFAULT = "Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q6_K"
+PREFERRED_GGUF_DEFAULT = "heretic-forge-Q6_K"
 
 
 def _default_model():

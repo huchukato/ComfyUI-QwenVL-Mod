@@ -1,5 +1,11 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.14.1 (2026/12/19)
+
+- **DavidAU 9B entries removed** — the Heretic Forge finetune replaces them in both catalogs; it is now the only 9B offered.
+- **Default model is now the Q6_K GGUF** (`GGUF: qwen35-9b-heretic-forge-Q6_K.gguf`) — was the HF bf16 entry.
+
+
 ## Version 2.14.0 (2026/12/19)
 
 - **New default model: Qwen3.5-9B Heretic Forge** — our own QLoRA finetune (`huchukato/qwen35-9b-heretic-forge`), trained for prompt generation: ForgeHub wildcard syntax, strict-JSON answers (NG Director analyze/plan), MiniMax/LTX/Qwen-style prompt crafting. Added to both catalogs — HF entry is the new default, GGUF quants Q3_K_M→Q8_0 in `huchukato/qwen35-9b-heretic-forge-GGUF` (pairs with the base `mmproj-BF16.gguf` — vision weights are untouched by the finetune).
