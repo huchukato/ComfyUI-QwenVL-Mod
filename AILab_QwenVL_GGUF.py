@@ -850,6 +850,7 @@ class QwenVLGGUFBase:
         image2=None,
         image3=None,
         duration=DEFAULT_DURATION,
+        extra_images=None,
     ):
         print(f"[QwenVL GGUF DEBUG] Starting run with seed={seed}, keep_last_prompt={keep_last_prompt}")
 
@@ -886,9 +887,10 @@ class QwenVLGGUFBase:
         image_hash = get_image_hash(image)
         image2_hash = get_image_hash(image2)
         image3_hash = get_image_hash(image3)
+        extra_hashes = [get_image_hash(t) for t in (extra_images or [])]
         video_hash = get_video_hash(video)
-        # Combine image2/image3 and video hashes for backward-compatible cache key
-        combined_hash = f"{image2_hash or ''}/{image3_hash or ''}/{video_hash or ''}" if (image2_hash or image3_hash or video_hash) else None
+        # Combine image2/image3/extra and video hashes for backward-compatible cache key
+        combined_hash = "/".join(h or "" for h in [image2_hash, image3_hash, *extra_hashes, video_hash]) if any([image2_hash, image3_hash, *extra_hashes, video_hash]) else None
         cache_key = get_cache_key(model_name, preset_key, prompt, image_hash, combined_hash, int(seed))
 
         # TEMPORARILY DISABLED CACHE FOR DEBUGGING
@@ -968,6 +970,11 @@ class QwenVLGGUFBase:
                 images_b64.append(img)
         if image3 is not None:
             frame_img = image3[0] if len(image3.shape) == 4 else image3
+            img = _tensor_to_base64_png(frame_img)
+            if img:
+                images_b64.append(img)
+        for img_tensor in (extra_images or []):
+            frame_img = img_tensor[0] if len(img_tensor.shape) == 4 else img_tensor
             img = _tensor_to_base64_png(frame_img)
             if img:
                 images_b64.append(img)
@@ -1222,6 +1229,7 @@ class AILab_QwenVL_GGUF_Advanced(QwenVLGGUFBase):
         image3=None,
         video=None,
         duration=DEFAULT_DURATION,
+        extra_images=None,
     ):
         return self.run(
             model_name=model_name,
@@ -1249,6 +1257,7 @@ class AILab_QwenVL_GGUF_Advanced(QwenVLGGUFBase):
             keep_last_prompt=keep_last_prompt,
             camera_tag=camera_tag,
             passthrough=passthrough,
+            extra_images=extra_images,
         )
 
 

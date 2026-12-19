@@ -954,6 +954,7 @@ class QwenVLBase:
         model_name="",
         video=None,
         enable_thinking=False,
+        extra_images=None,
     ):
         # Memory optimization: clear cache before generation
         ensure_cuda_vram_headroom("QwenVL", min_free_gb=1.0, min_free_ratio=0.08)
@@ -989,6 +990,12 @@ class QwenVLBase:
         pil_image3 = prepare_image(image3, "image3")
         if pil_image3 is not None:
             conversation[0]["content"].append({"type": "image", "image": pil_image3})
+
+        # --- Extra reference images (dynamic image4..imageN slots) ---
+        for i, img_tensor in enumerate(extra_images or [], start=4):
+            pil_extra = prepare_image(img_tensor, f"image{i}")
+            if pil_extra is not None:
+                conversation[0]["content"].append({"type": "image", "image": pil_extra})
 
         # --- Video: multi-frame input with frame_count sampling ---
         if video is not None:
@@ -1097,7 +1104,7 @@ class QwenVLBase:
         text = self.tokenizer.decode(outputs[0, input_len:], skip_special_tokens=True)
         return text.strip()
 
-    def run(self, model_name, quantization, preset_prompt, prompt, image, image2, frame_count, max_tokens, temperature, top_p, num_beams, repetition_penalty, seed, keep_model_loaded, attention_mode, use_torch_compile, device, keep_last_prompt=False, camera_tag="None", video=None, passthrough=False, duration=DEFAULT_DURATION, image3=None):
+    def run(self, model_name, quantization, preset_prompt, prompt, image, image2, frame_count, max_tokens, temperature, top_p, num_beams, repetition_penalty, seed, keep_model_loaded, attention_mode, use_torch_compile, device, keep_last_prompt=False, camera_tag="None", video=None, passthrough=False, duration=DEFAULT_DURATION, image3=None, extra_images=None):
         torch.manual_seed(seed)
 
         global LAST_SAVED_PROMPT
@@ -1140,9 +1147,10 @@ class QwenVLBase:
         image_hash = get_image_hash(image)
         image2_hash = get_image_hash(image2)
         image3_hash = get_image_hash(image3)
+        extra_hashes = [get_image_hash(t) for t in (extra_images or [])]
         video_hash = get_video_hash(video)
-        # Combine image2/image3 and video hashes for backward-compatible cache key
-        combined_hash = f"{image2_hash or ''}/{image3_hash or ''}/{video_hash or ''}" if (image2_hash or image3_hash or video_hash) else None
+        # Combine image2/image3/extra and video hashes for backward-compatible cache key
+        combined_hash = "/".join(h or "" for h in [image2_hash, image3_hash, *extra_hashes, video_hash]) if any([image2_hash, image3_hash, *extra_hashes, video_hash]) else None
         cache_key = get_cache_key(model_name, preset_key, prompt, image_hash, combined_hash, seed)
         
         # Check cache first (only for random mode)
@@ -1223,6 +1231,7 @@ class QwenVLBase:
                 repetition_penalty,
                 model_name=model_name,
                 video=video,
+                extra_images=extra_images,
             )
             
             text = normalize_minimax_output(text, preset_prompt, has_image=image is not None, duration=duration)
@@ -1349,8 +1358,8 @@ class AILab_QwenVL_Advanced(QwenVLBase):
     DEPRECATED = True
     DEV_ONLY = True
 
-    def process(self, model_name, quantization, attention_mode, use_torch_compile, device, preset_prompt, camera_tag, prompt, max_tokens, temperature, top_p, num_beams, repetition_penalty, keep_model_loaded, seed, keep_last_prompt, passthrough=False, image=None, image2=None, image3=None, video=None, frame_count=16, duration=DEFAULT_DURATION):
-        return self.run(model_name, quantization, preset_prompt, prompt, image, image2, frame_count, max_tokens, temperature, top_p, num_beams, repetition_penalty, seed, keep_model_loaded, attention_mode, use_torch_compile, device, keep_last_prompt, camera_tag, video=video, passthrough=passthrough, duration=duration, image3=image3)
+    def process(self, model_name, quantization, attention_mode, use_torch_compile, device, preset_prompt, camera_tag, prompt, max_tokens, temperature, top_p, num_beams, repetition_penalty, keep_model_loaded, seed, keep_last_prompt, passthrough=False, image=None, image2=None, image3=None, video=None, frame_count=16, duration=DEFAULT_DURATION, extra_images=None):
+        return self.run(model_name, quantization, preset_prompt, prompt, image, image2, frame_count, max_tokens, temperature, top_p, num_beams, repetition_penalty, seed, keep_model_loaded, attention_mode, use_torch_compile, device, keep_last_prompt, camera_tag, video=video, passthrough=passthrough, duration=duration, image3=image3, extra_images=extra_images)
 
 NODE_CLASS_MAPPINGS = {
     "AILab_QwenVL": AILab_QwenVL,

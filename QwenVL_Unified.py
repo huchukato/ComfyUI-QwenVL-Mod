@@ -7,7 +7,10 @@ import torch
 
 import AILab_QwenVL as _hf
 import AILab_QwenVL_GGUF as _gguf
-from qwenvl_presets import DURATION_OPTIONS, DEFAULT_DURATION
+from qwenvl_presets import (
+    DURATION_OPTIONS, DEFAULT_DURATION,
+    TEXT_STYLE_NAMES, TEXT_PROMPTS, resolve_text_style,
+)
 
 
 HF_VL_MODELS = getattr(_hf, "HF_VL_MODELS", {})
@@ -17,11 +20,39 @@ Quantization = _hf.Quantization
 ATTENTION_MODES = _hf.ATTENTION_MODES
 CAMERA_TAG_OPTIONS = _hf.CAMERA_TAG_OPTIONS
 CAMERA_TAG_TOOLTIP = _hf.CAMERA_TAG_TOOLTIP
+STYLE_TAG_OPTIONS = _hf.STYLE_TAG_OPTIONS
+STYLE_TAG_TOOLTIP = _hf.STYLE_TAG_TOOLTIP
+STYLE_TAG_DESCRIPTIONS = _hf.STYLE_TAG_DESCRIPTIONS
 TOOLTIPS = _hf.TOOLTIPS
 
 
 HF_PREFIX = "HF: "
 GGUF_PREFIX = "GGUF: "
+TEXT_PREFIX = "Text › "
+
+
+def _combined_prompts():
+    prompts = list(PRESET_PROMPTS)
+    prompts += [f"{TEXT_PREFIX}{s}" for s in TEXT_STYLE_NAMES]
+    return prompts
+
+
+def _resolve_face_prompt(preset_prompt, duration):
+    """'Text › X' selects a text-enhancement style: resolve it to its system
+    prompt so the VL backend treats it as an inline template (passthrough)."""
+    if preset_prompt.startswith(TEXT_PREFIX):
+        _, key = resolve_text_style(preset_prompt[len(TEXT_PREFIX):], duration)
+        return TEXT_PROMPTS.get(key, preset_prompt)
+    return preset_prompt
+
+
+def _apply_style_tag(prompt, style_tag):
+    tag = (style_tag or "").strip().upper().strip("[]")
+    desc = STYLE_TAG_DESCRIPTIONS.get(tag)
+    if not desc:
+        return prompt
+    directive = f"[{tag}] {desc}"
+    return f"{directive}\n\n{prompt.strip()}" if prompt and prompt.strip() else directive
 
 
 def _combined_model_list():
@@ -61,7 +92,7 @@ class QwenVL_Unified:
 
     @classmethod
     def INPUT_TYPES(cls):
-        prompts = PRESET_PROMPTS or ["IMG › Detailed"]
+        prompts = _combined_prompts()
         preferred = "IMG › Detailed"
         default_prompt = preferred if preferred in prompts else prompts[0]
         return {
@@ -69,6 +100,7 @@ class QwenVL_Unified:
                 "model_name": (_combined_model_list(), {"default": _default_model(), "tooltip": "HF models are prefixed with 'HF: ', GGUF models with 'GGUF: '. The prefix selects the backend."}),
                 "preset_prompt": (prompts, {"default": default_prompt, "tooltip": TOOLTIPS.get("preset_prompt", "")}),
                 "camera_tag": (CAMERA_TAG_OPTIONS, {"default": "None", "tooltip": CAMERA_TAG_TOOLTIP}),
+                "style_tag": (STYLE_TAG_OPTIONS, {"default": "None", "tooltip": STYLE_TAG_TOOLTIP}),
                 "prompt": ("STRING", {"default": "", "multiline": True, "tooltip": TOOLTIPS.get("prompt", "")}),
                 "max_tokens": ("INT", {"default": 8192, "min": 64, "max": 8192, "tooltip": TOOLTIPS.get("max_tokens", "")}),
                 "keep_model_loaded": ("BOOLEAN", {"default": False, "tooltip": TOOLTIPS.get("keep_model_loaded", "")}),
@@ -96,6 +128,7 @@ class QwenVL_Unified:
         model_name,
         preset_prompt,
         camera_tag,
+        style_tag,
         prompt,
         max_tokens,
         keep_model_loaded,
@@ -108,7 +141,11 @@ class QwenVL_Unified:
         video=None,
         frame_count=16,
         duration=DEFAULT_DURATION,
+        **kwargs,
     ):
+        preset_prompt = _resolve_face_prompt(preset_prompt, duration)
+        prompt = _apply_style_tag(prompt, style_tag)
+        extra_images = [kwargs[f"image{i}"] for i in range(4, 10) if kwargs.get(f"image{i}") is not None]
         if model_name.startswith(GGUF_PREFIX):
             m = model_name[len(GGUF_PREFIX):]
             return self._gguf.process(
@@ -137,6 +174,7 @@ class QwenVL_Unified:
                 image3=image3,
                 video=video,
                 duration=duration,
+                extra_images=extra_images,
             )
 
         if model_name.startswith(HF_PREFIX):
@@ -167,15 +205,19 @@ class QwenVL_Unified:
             video=video,
             frame_count=frame_count,
             duration=duration,
+            extra_images=extra_images,
         )
 
 
 class QwenVL_Unified_Advanced(QwenVL_Unified):
     """Unified node exposing all backend-specific knobs."""
 
+    DEPRECATED = True
+    DEV_ONLY = True
+
     @classmethod
     def INPUT_TYPES(cls):
-        prompts = PRESET_PROMPTS or ["IMG › Detailed"]
+        prompts = _combined_prompts()
         preferred = "IMG › Detailed"
         default_prompt = preferred if preferred in prompts else prompts[0]
         num_gpus = torch.cuda.device_count()
@@ -186,6 +228,7 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
                 "model_name": (_combined_model_list(), {"default": _default_model(), "tooltip": "HF models are prefixed with 'HF: ', GGUF models with 'GGUF: '. The prefix selects the backend."}),
                 "preset_prompt": (prompts, {"default": default_prompt, "tooltip": TOOLTIPS.get("preset_prompt", "")}),
                 "camera_tag": (CAMERA_TAG_OPTIONS, {"default": "None", "tooltip": CAMERA_TAG_TOOLTIP}),
+                "style_tag": (STYLE_TAG_OPTIONS, {"default": "None", "tooltip": STYLE_TAG_TOOLTIP}),
                 "prompt": ("STRING", {"default": "", "multiline": True, "tooltip": TOOLTIPS.get("prompt", "")}),
                 "device": (device_options, {"default": "auto", "tooltip": TOOLTIPS.get("device", "")}),
                 "max_tokens": ("INT", {"default": 8192, "min": 64, "max": 8192, "tooltip": TOOLTIPS.get("max_tokens", "")}),
@@ -224,6 +267,7 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
         model_name,
         preset_prompt,
         camera_tag,
+        style_tag,
         prompt,
         device,
         max_tokens,
@@ -250,7 +294,11 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
         image3=None,
         video=None,
         duration=DEFAULT_DURATION,
+        **kwargs,
     ):
+        preset_prompt = _resolve_face_prompt(preset_prompt, duration)
+        prompt = _apply_style_tag(prompt, style_tag)
+        extra_images = [kwargs[f"image{i}"] for i in range(4, 10) if kwargs.get(f"image{i}") is not None]
         if model_name.startswith(GGUF_PREFIX):
             m = model_name[len(GGUF_PREFIX):]
             return self._gguf.process(
@@ -279,6 +327,7 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
                 image3=image3,
                 video=video,
                 duration=duration,
+                extra_images=extra_images,
             )
 
         if model_name.startswith(HF_PREFIX):
@@ -309,6 +358,7 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
             video=video,
             frame_count=frame_count,
             duration=duration,
+            extra_images=extra_images,
         )
 
 

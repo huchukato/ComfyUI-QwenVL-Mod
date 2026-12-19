@@ -8,7 +8,27 @@ import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget, fxDOMPanel } from
 // Widgets stay alive underneath (hidden) so workflows serialize unchanged.
 
 const FACE_NODES = new Set(["QwenVL_Unified"]);
-const ADVANCED = ["frame_count", "max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
+const ADVANCED = ["style_tag", "frame_count", "max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
+
+// Growable reference-image slots, MiniMax-H3-style: always exactly one empty
+// trailing image slot — connect it and the next appears, disconnect and the
+// extras collapse. Slots beyond image3 ride into process() via **kwargs.
+const MAX_IMAGES = 9;
+const IMAGE_SLOT = /^image\d*$/;
+
+function growImageInputs(node) {
+    const slots = (node.inputs ?? []).filter((i) => IMAGE_SLOT.test(i.name ?? ""));
+    for (let i = slots.length - 1; i > 0; i--) {
+        if (slots[i].link == null && slots[i - 1].link == null) {
+            node.removeInput(node.inputs.indexOf(slots[i]));
+            slots.pop();
+        } else break;
+    }
+    const last = slots[slots.length - 1];
+    if (last && last.link != null && slots.length < MAX_IMAGES) {
+        node.addInput(`image${slots.length + 1}`, "IMAGE");
+    }
+}
 
 function findWidget(node, name) {
     return node.widgets?.find((w) => w.name === name);
@@ -77,10 +97,26 @@ function buildFace(node) {
         const w = findWidget(node, name);
         if (!w) continue;
         const sel = fxEl("select", "fx-field");
-        for (const v of w.options.values) {
-            const o = document.createElement("option");
-            o.value = o.textContent = v;
-            sel.append(o);
+        if (name === "preset_prompt") {
+            const groups = new Map();
+            for (const v of w.options.values) {
+                const fam = v.includes(" › ") ? v.split(" › ")[0] : "Other";
+                if (!groups.has(fam)) {
+                    const g = document.createElement("optgroup");
+                    g.label = fam;
+                    groups.set(fam, g);
+                    sel.append(g);
+                }
+                const o = document.createElement("option");
+                o.value = o.textContent = v;
+                groups.get(fam).append(o);
+            }
+        } else {
+            for (const v of w.options.values) {
+                const o = document.createElement("option");
+                o.value = o.textContent = v;
+                sel.append(o);
+            }
         }
         sel.title = name.replace(/_/g, " ");
         bind(w, sel, () => sel.value, (v) => { sel.value = v; });
@@ -154,6 +190,7 @@ function buildFace(node) {
                     model_name: modelW.value,
                     preset_prompt: findWidget(node, "preset_prompt")?.value,
                     camera_tag: findWidget(node, "camera_tag")?.value,
+                    style_tag: findWidget(node, "style_tag")?.value,
                     prompt: promptW.value,
                     max_tokens: findWidget(node, "max_tokens")?.value,
                     keep_model_loaded: findWidget(node, "keep_model_loaded")?.value,
@@ -219,6 +256,7 @@ app.registerExtension({
             fxDOMPanel(this, "forge_face", face.root);
             this.__fxFace = face;
             face.sync();
+            growImageInputs(this);
             // Forge look: dark header + body, replacing the family's teal theme.
             this.color = "#181827";
             this.bgcolor = "#10101b";
@@ -238,7 +276,15 @@ app.registerExtension({
         const origConfigure = nodeType.prototype.onConfigure;
         nodeType.prototype.onConfigure = function () {
             const ret = origConfigure?.apply(this, arguments);
+            growImageInputs(this);
             this.__fxFace?.sync();
+            return ret;
+        };
+
+        const origConn = nodeType.prototype.onConnectionsChange;
+        nodeType.prototype.onConnectionsChange = function () {
+            const ret = origConn?.apply(this, arguments);
+            growImageInputs(this);
             return ret;
         };
 

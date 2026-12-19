@@ -66,6 +66,8 @@ class QwenVL_Unified_PromptEnhancer:
     RETURN_NAMES = ("ENHANCED_OUTPUT",)
     FUNCTION = "process"
     CATEGORY = "🔮 QwenVL-Mod"
+    DEPRECATED = True
+    DEV_ONLY = True
 
     def __init__(self):
         self._hf = _hf.AILab_QwenVL_PromptEnhancer()

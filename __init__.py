@@ -171,6 +171,7 @@ async def _generate(request):
             "model_name": str(data.get("model_name") or ""),
             "preset_prompt": str(data.get("preset_prompt") or ""),
             "camera_tag": str(data.get("camera_tag") or "None"),
+            "style_tag": str(data.get("style_tag") or "None"),
             "prompt": str(data.get("prompt") or ""),
             "max_tokens": int(data.get("max_tokens") or 8192),
             "keep_model_loaded": bool(data.get("keep_model_loaded")),
