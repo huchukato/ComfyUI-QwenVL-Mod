@@ -152,6 +152,9 @@ function buildFace(node) {
     idea.placeholder = "what you want, in plain words";
     idea.addEventListener("input", () => { promptW.value = idea.value; });
     syncs.push(() => { idea.value = promptW.value ?? ""; });
+    // TagForge's completer writes via setRangeText — no input event fires, so
+    // the widget can lag behind. Serialize straight from the textarea instead.
+    if (promptW) promptW.serializeValue = () => (promptW.value = idea.value);
     root.append(idea);
 
     // ── duration segments + frame count ────────────────────────────
