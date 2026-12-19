@@ -31,11 +31,6 @@ One node does it all — pick the backend from the model dropdown (`HF:` / `GGUF
 - **Growable reference slots** — starts with one `image`; connect it and `image2` appears, up to 9, mirroring the core MiniMax H3 Reference-to-Video node so `<Picture N>` tags line up. `video` always stays last.
 - **Generate in-place** — text-only prompts run right inside the node; wired media queues the graph.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/s02.png" width="49%" />
-  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/s03.png" width="49%" />
-</p>
-
 Same node, before and after the Forge face:
 
 <p align="center">
