@@ -1,0 +1,117 @@
+// ═══════════════════════════════════════════════════════════════════════════════
+// Forge UI — shared look for huchukato node packs (ForgeHub brand).
+// Copy this file + css/forge_theme.css verbatim into every pack's web/ and import
+// from the pack's own js. No cross-pack imports: each install is self-contained.
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const STYLE_ID = "forge-theme-css";
+
+/** Inject forge_theme.css once. Call before building any .fx-* elements. */
+export function injectForgeTheme() {
+    if (document.getElementById(STYLE_ID)) return;
+    const link = document.createElement("link");
+    link.id = STYLE_ID;
+    link.rel = "stylesheet";
+    link.href = new URL("../css/forge_theme.css", import.meta.url).href;
+    document.head.appendChild(link);
+}
+
+export function fxEl(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+}
+
+/** Collapsible section: header + body. `setOpen` resizes the node it lives in. */
+export function fxSection(node, title, { open = false } = {}) {
+    const section = fxEl("div", "fx-section");
+    const head = fxEl("button", "fx-section-head");
+    const caret = fxEl("span", "fx-caret", "▶");
+    head.append(caret, fxEl("span", "", title));
+    const count = fxEl("span", "fx-count");
+    head.append(count);
+    const body = fxEl("div", "fx-section-body");
+    section.append(head, body);
+
+    const setOpen = (v) => {
+        body.hidden = !v;
+        caret.classList.toggle("open", v);
+        requestAnimationFrame(() => node?.setSize?.(node.computeSize()));
+    };
+    head.onclick = () => setOpen(body.hidden);
+    setOpen(open);
+    return { el: section, body, head, count, setOpen };
+}
+
+/** Collapse a widget out of the node body (value still serializes). */
+export function fxHideWidget(widget) {
+    widget.hidden = true;
+    widget.computeSize = () => [0, -4];
+    const orig = widget.callback;
+    widget.callback = function (...a) { return orig?.apply(this, a); };
+    return widget;
+}
+
+const label = (w) => w.label || w.name?.replace(/_/g, " ");
+
+/** Styled mirror of a hidden widget — edits write back to widget.value. */
+export function fxMirrorWidget(widget) {
+    const row = fxEl("div", "fx-row");
+    row.append(fxEl("span", "fx-label", label(widget)));
+    const type = widget.type;
+    let input, sync;
+
+    if (type === "combo" || Array.isArray(widget.options?.values)) {
+        input = fxEl("select", "fx-field");
+        for (const v of widget.options.values) {
+            const o = document.createElement("option");
+            o.value = o.textContent = v;
+            input.append(o);
+        }
+        sync = () => { input.value = widget.value; };
+        input.onchange = () => { widget.value = input.value; widget.callback?.(input.value); };
+    } else if (type === "toggle" || typeof widget.value === "boolean") {
+        input = fxEl("button", "fx-toggle");
+        input.type = "button";
+        sync = () => input.classList.toggle("on", !!widget.value);
+        input.onclick = () => { widget.value = !widget.value; sync(); widget.callback?.(widget.value); };
+    } else {
+        input = fxEl("input", "fx-field");
+        input.type = type === "number" || typeof widget.value === "number" ? "number" : "text";
+        if (input.type === "number") {
+            const o = widget.options || {};
+            if (o.min != null) input.min = o.min;
+            if (o.max != null) input.max = o.max;
+            input.step = Number.isInteger(widget.value) ? 1 : "any";
+        }
+        sync = () => { input.value = widget.value ?? ""; };
+        input.onchange = () => {
+            widget.value = input.type === "number" ? Number(input.value) : input.value;
+            widget.callback?.(widget.value);
+        };
+    }
+    row.append(input);
+    sync();
+    return { el: row, sync };
+}
+
+/**
+ * Move `names` widgets off the node into an .fx-section panel appended to
+ * `container`. Returns a refresh() to re-sync mirrors after workflow load.
+ */
+export function fxGroupWidgets(node, container, sectionTitle, names) {
+    const { el, body, count } = fxSection(node, sectionTitle);
+    const mirrors = [];
+    for (const name of names) {
+        const w = node.widgets?.find((w) => w.name === name);
+        if (!w) continue;
+        fxHideWidget(w);
+        const m = fxMirrorWidget(w);
+        mirrors.push(m);
+        body.append(m.el);
+    }
+    count.textContent = mirrors.length;
+    container.append(el);
+    return () => mirrors.forEach((m) => m.sync());
+}

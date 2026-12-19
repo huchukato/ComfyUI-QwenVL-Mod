@@ -1,0 +1,238 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Forge UI — shared theme for huchukato node packs (ForgeHub brand).
+   Copy this file verbatim into every pack's web/css/ and load it via
+   injectForgeTheme() from forge_ui.js. Class prefix: fx-.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.fx-panel,
+.fx-pop {
+    --fx-bg: #0a0a13;
+    --fx-bg-elev: #10101b;
+    --fx-panel: #181827;
+    --fx-panel-hover: #202032;
+    --fx-panel-active: #27273b;
+    --fx-border: #2e2e44;
+    --fx-border-strong: #41415c;
+    --fx-text: #efeff5;
+    --fx-muted: #9898ac;
+    --fx-faint: #69697e;
+    --fx-accent: #7c5cff;
+    --fx-accent-hover: #9a85ff;
+    --fx-accent-soft: rgba(124, 92, 255, 0.14);
+    --fx-magenta: #e0509e;
+    --fx-danger: #ff5c6c;
+    --fx-success: #34d399;
+    --fx-warning: #f5b942;
+    --fx-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--fx-text);
+    font-family: var(--fx-font);
+}
+
+/* ── Section / collapsible ─────────────────────────────────────── */
+
+.fx-section {
+    background: var(--fx-panel);
+    border: 1px solid var(--fx-border);
+    border-radius: 8px;
+    margin: 4px 0;
+    overflow: hidden;
+}
+
+.fx-section-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 6px 10px;
+    background: transparent;
+    border: 0;
+    color: var(--fx-muted);
+    font: 600 11px/1 var(--fx-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms, background 120ms;
+}
+
+.fx-section-head:hover {
+    color: var(--fx-text);
+    background: var(--fx-panel-hover);
+}
+
+.fx-section-head .fx-caret {
+    font-size: 9px;
+    transition: transform 150ms;
+}
+
+.fx-section-head .fx-caret.open {
+    transform: rotate(90deg);
+}
+
+.fx-section-head .fx-count {
+    margin-left: auto;
+    color: var(--fx-faint);
+    font-weight: 500;
+}
+
+.fx-section-body {
+    padding: 6px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--fx-border);
+}
+
+/* ── Rows & fields ─────────────────────────────────────────────── */
+
+.fx-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+}
+
+.fx-label {
+    flex: 0 0 45%;
+    color: var(--fx-muted);
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fx-field {
+    flex: 1;
+    min-width: 0;
+    background: var(--fx-bg-elev);
+    border: 1px solid var(--fx-border);
+    border-radius: 6px;
+    color: var(--fx-text);
+    font: 12px var(--fx-font);
+    padding: 4px 7px;
+    outline: none;
+    transition: border-color 120ms, box-shadow 120ms;
+}
+
+.fx-field:focus {
+    border-color: var(--fx-accent);
+    box-shadow: 0 0 0 1px var(--fx-accent-soft), 0 0 10px rgba(124, 92, 255, 0.25);
+}
+
+select.fx-field {
+    cursor: pointer;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--fx-muted) 50%),
+        linear-gradient(135deg, var(--fx-muted) 50%, transparent 50%);
+    background-position: calc(100% - 13px) 55%, calc(100% - 8px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 22px;
+}
+
+input[type="number"].fx-field {
+    text-align: right;
+}
+
+/* ── Toggle pill ───────────────────────────────────────────────── */
+
+.fx-toggle {
+    position: relative;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 17px;
+    border-radius: 999px;
+    border: 1px solid var(--fx-border-strong);
+    background: var(--fx-bg-elev);
+    cursor: pointer;
+    transition: background 150ms, border-color 150ms;
+}
+
+.fx-toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--fx-faint);
+    transition: transform 150ms, background 150ms;
+}
+
+.fx-toggle.on {
+    background: var(--fx-accent);
+    border-color: var(--fx-accent);
+}
+
+.fx-toggle.on::after {
+    transform: translateX(15px);
+    background: #fff;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+
+.fx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--fx-border);
+    background: var(--fx-panel-hover);
+    color: var(--fx-text);
+    font: 600 11.5px var(--fx-font);
+    cursor: pointer;
+    transition: background 120ms, border-color 120ms, color 120ms;
+}
+
+.fx-btn:hover {
+    background: var(--fx-panel-active);
+    border-color: var(--fx-border-strong);
+}
+
+.fx-btn.primary {
+    background: var(--fx-accent);
+    border-color: var(--fx-accent);
+    color: #fff;
+}
+
+.fx-btn.primary:hover {
+    background: var(--fx-accent-hover);
+    border-color: var(--fx-accent-hover);
+}
+
+.fx-btn.danger {
+    color: var(--fx-danger);
+}
+
+.fx-btn.danger:hover {
+    border-color: var(--fx-danger);
+    background: rgba(255, 92, 108, 0.12);
+}
+
+/* ── Misc ──────────────────────────────────────────────────────── */
+
+.fx-divider {
+    border: 0;
+    border-top: 1px solid var(--fx-border);
+    margin: 6px 0;
+}
+
+.fx-hint {
+    color: var(--fx-faint);
+    font-size: 10.5px;
+    line-height: 1.35;
+}
+
+.fx-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--fx-accent-soft);
+    color: var(--fx-accent-hover);
+    font: 600 10px/1.6 var(--fx-font);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
