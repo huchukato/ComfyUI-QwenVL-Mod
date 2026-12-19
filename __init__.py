@@ -149,6 +149,48 @@ async def _chat_unload(request):
         return web.json_response({"error": str(error)}, status=400)
 
 
+# Direct generation for the node face's Generate button — runs the unified
+# node's process() without queueing the graph (text-only path; wired image
+# inputs are handled by queuing the graph from the frontend instead).
+_GENERATE_NODE = None
+
+
+@PromptServer.instance.routes.post("/qwenvl/generate")
+async def _generate(request):
+    try:
+        data = await request.json()
+        if not isinstance(data, dict):
+            raise ValueError("request body must be an object")
+        cls = NODE_CLASS_MAPPINGS.get("QwenVL_Unified")
+        if cls is None:
+            raise ValueError("QwenVL_Unified node is not registered")
+        global _GENERATE_NODE
+        if _GENERATE_NODE is None:
+            _GENERATE_NODE = cls()
+        kwargs = {
+            "model_name": str(data.get("model_name") or ""),
+            "preset_prompt": str(data.get("preset_prompt") or ""),
+            "camera_tag": str(data.get("camera_tag") or "None"),
+            "prompt": str(data.get("prompt") or ""),
+            "max_tokens": int(data.get("max_tokens") or 8192),
+            "keep_model_loaded": bool(data.get("keep_model_loaded")),
+            "seed": int(data.get("seed") or 1),
+            "keep_last_prompt": bool(data.get("keep_last_prompt")),
+            "passthrough": bool(data.get("passthrough")),
+            "frame_count": int(data.get("frame_count") or 16),
+        }
+        if data.get("duration") is not None:
+            kwargs["duration"] = str(data["duration"])
+        result = await asyncio.to_thread(_GENERATE_NODE.process, **kwargs)
+        text = result[0] if isinstance(result, (list, tuple)) else result
+        return web.json_response({"text": text})
+    except ValueError as error:
+        return web.json_response({"error": str(error)}, status=400)
+    except Exception as error:
+        print(f"[QwenVL Generate] {error}")
+        return web.json_response({"error": "Generation failed. Check the ComfyUI console."}, status=500)
+
+
 NODE_CLASS_MAPPINGS = dict(sorted(NODE_CLASS_MAPPINGS.items(), key=lambda x: NODE_DISPLAY_NAME_MAPPINGS.get(x[0], x[0])))
 NODE_DISPLAY_NAME_MAPPINGS = dict(sorted(NODE_DISPLAY_NAME_MAPPINGS.items(), key=lambda x: x[1]))
 

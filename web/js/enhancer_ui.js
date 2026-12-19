@@ -6,9 +6,6 @@ import { injectForgeTheme, fxEl, fxGroupWidgets } from "./forge_ui.js";
 // ForgeHub palette. Values still serialize into the workflow.
 
 const LAYOUTS = {
-    QwenVL_Unified: [
-        ["Advanced", ["max_tokens", "keep_model_loaded", "seed", "keep_last_prompt", "passthrough"]],
-    ],
     QwenVL_Unified_Advanced: [
         ["Generation", ["max_tokens", "temperature", "top_p", "repetition_penalty", "num_beams", "seed", "keep_last_prompt", "passthrough"]],
         ["Backend", ["device", "quantization", "attention_mode", "use_torch_compile", "keep_model_loaded", "ctx", "n_batch", "gpu_layers", "image_max_tokens", "top_k", "pool_size", "frame_count"]],

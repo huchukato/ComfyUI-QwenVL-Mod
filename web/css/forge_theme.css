@@ -236,3 +236,140 @@ input[type="number"].fx-field {
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
+
+/* ── Node face (full-body custom UI, in-flow — no floating bands) ── */
+
+.fx-face {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-sizing: border-box;
+    padding: 2px;
+    color: var(--fx-text);
+    font: 12px var(--fx-font);
+}
+
+.fx-face * {
+    box-sizing: border-box;
+}
+
+.fx-face-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fx-face-head .fx-field {
+    min-width: 0;
+}
+
+.fx-face-seed {
+    width: 64px;
+    flex: 0 0 auto;
+}
+
+.fx-face-label {
+    color: var(--fx-accent);
+    font: 700 11px/1 var(--fx-font);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.fx-face-label .fx-hint {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+}
+
+.fx-textarea {
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+    background: var(--fx-bg-elev);
+    border: 1px solid var(--fx-border);
+    border-radius: 8px;
+    color: var(--fx-text);
+    font: 12px/1.45 var(--fx-font);
+    padding: 8px 10px;
+    outline: none;
+}
+
+.fx-textarea:focus {
+    border-color: var(--fx-accent);
+    box-shadow: 0 0 0 1px var(--fx-accent-soft);
+}
+
+.fx-textarea::placeholder,
+.fx-output:empty::before {
+    color: var(--fx-faint);
+    font-style: normal;
+}
+
+.fx-output {
+    min-height: 48px;
+    max-height: 180px;
+    overflow-y: auto;
+    background: var(--fx-bg);
+    border: 1px solid var(--fx-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font: 12px/1.45 var(--fx-font);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.fx-output:empty::before {
+    content: "press Generate to write the prompt";
+}
+
+.fx-output.fx-error {
+    color: var(--fx-danger);
+}
+
+.fx-seg {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.fx-seg button {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--fx-border);
+    background: var(--fx-bg-elev);
+    color: var(--fx-muted);
+    font: 600 11px var(--fx-font);
+    cursor: pointer;
+    transition: background 120ms, color 120ms, border-color 120ms;
+}
+
+.fx-seg button:hover {
+    color: var(--fx-text);
+    border-color: var(--fx-border-strong);
+}
+
+.fx-seg button.on {
+    background: var(--fx-accent);
+    border-color: var(--fx-accent);
+    color: #fff;
+}
+
+.fx-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.fx-bar .fx-spacer {
+    flex: 1;
+}
+
+.fx-status {
+    color: var(--fx-faint);
+    font-size: 10.5px;
+    padding: 0 4px;
+}

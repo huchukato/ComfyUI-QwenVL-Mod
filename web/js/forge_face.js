@@ -1,0 +1,241 @@
+import { app } from "/scripts/app.js";
+import { api } from "/scripts/api.js";
+import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget } from "./forge_ui.js";
+
+// Forge face for QwenVL_Unified: a single in-flow DOM body replaces the stock
+// widget stack — same discipline as Pixaroma's faces, but everything stays in
+// the widget flow so the Classic and Nodes 2.0 renderers draw it identically.
+// Widgets stay alive underneath (hidden) so workflows serialize unchanged.
+
+const FACE_NODES = new Set(["QwenVL_Unified"]);
+const ADVANCED = ["camera_tag", "max_tokens", "keep_model_loaded", "keep_last_prompt", "passthrough"];
+
+function findWidget(node, name) {
+    return node.widgets?.find((w) => w.name === name);
+}
+
+function shortModel(v) {
+    return (v || "").replace(/^(GGUF|HF): /, "").replace(/\.gguf$/i, "");
+}
+
+function buildFace(node) {
+    const syncs = [];
+    const bind = (w, el, get, set) => {
+        syncs.push(() => set(w.value));
+        el.addEventListener("change", () => { w.value = get(); w.callback?.(w.value); });
+    };
+
+    const root = fxEl("div", "fx-panel fx-face");
+
+    // ── head: model + seed ─────────────────────────────────────────
+    const head = fxEl("div", "fx-face-head");
+    const modelW = findWidget(node, "model_name");
+    const modelSel = fxEl("select", "fx-field");
+    for (const v of modelW.options.values) {
+        const o = document.createElement("option");
+        o.value = v;
+        o.textContent = shortModel(v);
+        modelSel.append(o);
+    }
+    bind(modelW, modelSel, () => modelSel.value, (v) => { modelSel.value = v; });
+    head.append(modelSel);
+
+    const seedW = findWidget(node, "seed");
+    const seedIn = fxEl("input", "fx-field fx-face-seed");
+    seedIn.type = "number";
+    seedIn.title = "seed";
+    bind(seedW, seedIn, () => Number(seedIn.value), (v) => { seedIn.value = v; });
+    head.append(seedIn);
+
+    const ctrlW = findWidget(node, "control_after_generate");
+    if (ctrlW?.options?.values) {
+        const ctrl = fxEl("select", "fx-field fx-face-seed");
+        for (const v of ctrlW.options.values) {
+            const o = document.createElement("option");
+            o.value = o.textContent = v;
+            ctrl.append(o);
+        }
+        bind(ctrlW, ctrl, () => ctrl.value, (v) => { ctrl.value = v; });
+        head.append(ctrl);
+    }
+    root.append(head);
+
+    // ── preset + camera ────────────────────────────────────────────
+    const row2 = fxEl("div", "fx-face-head");
+    for (const name of ["preset_prompt", "camera_tag"]) {
+        const w = findWidget(node, name);
+        if (!w) continue;
+        const sel = fxEl("select", "fx-field");
+        for (const v of w.options.values) {
+            const o = document.createElement("option");
+            o.value = o.textContent = v;
+            sel.append(o);
+        }
+        sel.title = name.replace(/_/g, " ");
+        bind(w, sel, () => sel.value, (v) => { sel.value = v; });
+        row2.append(sel);
+    }
+    root.append(row2);
+
+    // ── idea textarea ──────────────────────────────────────────────
+    root.append(fxEl("div", "fx-face-label", "Your idea"));
+    const promptW = findWidget(node, "prompt");
+    const idea = fxEl("textarea", "fx-textarea");
+    idea.placeholder = "what you want, in plain words";
+    idea.addEventListener("input", () => { promptW.value = idea.value; });
+    syncs.push(() => { idea.value = promptW.value ?? ""; });
+    root.append(idea);
+
+    // ── duration segments + frame count ────────────────────────────
+    const segRow = fxEl("div", "fx-face-head");
+    const durW = findWidget(node, "duration");
+    if (durW?.options?.values) {
+        const seg = fxEl("div", "fx-seg");
+        const paint = () => {
+            for (const b of seg.children) b.classList.toggle("on", b.dataset.v === durW.value);
+        };
+        for (const v of durW.options.values) {
+            const b = fxEl("button", "", String(v));
+            b.type = "button";
+            b.dataset.v = v;
+            b.onclick = () => { durW.value = v; durW.callback?.(v); paint(); };
+            seg.append(b);
+        }
+        syncs.push(paint);
+        segRow.append(seg);
+    }
+    const frameW = findWidget(node, "frame_count");
+    if (frameW) {
+        const f = fxEl("input", "fx-field fx-face-seed");
+        f.type = "number";
+        f.title = "frame_count";
+        bind(frameW, f, () => Number(f.value), (v) => { f.value = v; });
+        segRow.append(f);
+    }
+    root.append(segRow);
+
+    // ── output ─────────────────────────────────────────────────────
+    root.append(fxEl("div", "fx-face-label", "Prompt"));
+    const out = fxEl("div", "fx-output");
+    root.append(out);
+
+    // ── action bar ─────────────────────────────────────────────────
+    const bar = fxEl("div", "fx-bar");
+    const status = fxEl("span", "fx-status");
+    const setStatus = (t) => { status.textContent = t; };
+
+    const genBtn = fxEl("button", "fx-btn primary", "Generate");
+    genBtn.type = "button";
+    const reroll = fxEl("button", "fx-btn", "Re-roll");
+    reroll.type = "button";
+    const copyBtn = fxEl("button", "fx-btn", "Copy");
+    copyBtn.type = "button";
+    const freeBtn = fxEl("button", "fx-btn", "Free VRAM");
+    freeBtn.type = "button";
+
+    const wired = () => (node.inputs || []).some((i) => i.link != null);
+
+    const generate = async () => {
+        out.classList.remove("fx-error");
+        if (wired()) {
+            setStatus("queued");
+            app.queuePrompt(0, 1);
+            return;
+        }
+        genBtn.disabled = reroll.disabled = true;
+        setStatus("generating…");
+        try {
+            const r = await api.fetchApi("/qwenvl/generate", {
+                method: "POST",
+                body: JSON.stringify({
+                    model_name: modelW.value,
+                    preset_prompt: findWidget(node, "preset_prompt")?.value,
+                    camera_tag: findWidget(node, "camera_tag")?.value,
+                    prompt: promptW.value,
+                    max_tokens: findWidget(node, "max_tokens")?.value,
+                    keep_model_loaded: findWidget(node, "keep_model_loaded")?.value,
+                    seed: seedW.value,
+                    keep_last_prompt: findWidget(node, "keep_last_prompt")?.value,
+                    passthrough: findWidget(node, "passthrough")?.value,
+                    duration: durW?.value,
+                    frame_count: frameW?.value,
+                }),
+            });
+            const data = await r.json();
+            if (data.error) throw new Error(data.error);
+            out.textContent = data.text || "";
+            setStatus("");
+        } catch (e) {
+            out.classList.add("fx-error");
+            out.textContent = String(e.message || e);
+            setStatus("failed");
+        } finally {
+            genBtn.disabled = reroll.disabled = false;
+        }
+    };
+
+    genBtn.onclick = generate;
+    reroll.onclick = () => {
+        seedW.value = Math.floor(Math.random() * 2 ** 32);
+        syncs.forEach((s) => s());
+        generate();
+    };
+    copyBtn.onclick = () => navigator.clipboard?.writeText(out.textContent || "");
+    freeBtn.onclick = async () => {
+        freeBtn.disabled = true;
+        try {
+            await api.fetchApi("/qwenvl/chat/unload", { method: "POST", body: JSON.stringify({ backend: "all" }) });
+            setStatus("VRAM freed");
+        } catch { setStatus("unload failed"); }
+        freeBtn.disabled = false;
+    };
+
+    bar.append(reroll, copyBtn, freeBtn, fxEl("span", "fx-spacer"), status, genBtn);
+    root.append(bar);
+
+    // ── advanced ───────────────────────────────────────────────────
+    const refreshAdv = fxGroupWidgets(node, root, "Advanced", ADVANCED);
+    syncs.push(refreshAdv);
+
+    return { root, sync: () => syncs.forEach((s) => s()), out };
+}
+
+app.registerExtension({
+    name: "huchukato.forgeui.face",
+
+    beforeRegisterNodeDef(nodeType, nodeData) {
+        if (!FACE_NODES.has(nodeData.name)) return;
+
+        const origCreated = nodeType.prototype.onNodeCreated;
+        nodeType.prototype.onNodeCreated = function () {
+            const ret = origCreated?.apply(this, arguments);
+            injectForgeTheme();
+
+            for (const w of this.widgets ?? []) fxHideWidget(w);
+            const face = buildFace(this);
+            this.addDOMWidget("forge_face", "fxFace", face.root, {
+                serialize: false,
+                hideOnZoom: false,
+            });
+            this.__fxFace = face;
+            face.sync();
+            requestAnimationFrame(() => this.setSize(this.computeSize()));
+            return ret;
+        };
+
+        const origConfigure = nodeType.prototype.onConfigure;
+        nodeType.prototype.onConfigure = function () {
+            const ret = origConfigure?.apply(this, arguments);
+            this.__fxFace?.sync();
+            return ret;
+        };
+
+        const origExecuted = nodeType.prototype.onExecuted;
+        nodeType.prototype.onExecuted = function (output) {
+            const ret = origExecuted?.apply(this, arguments);
+            const text = Object.values(output ?? {}).flat()?.find((v) => typeof v === "string");
+            if (text && this.__fxFace) this.__fxFace.out.textContent = text;
+            return ret;
+        };
+    },
+});
