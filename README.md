@@ -1,4 +1,4 @@
-# **QwenVL-Mod for ComfyUI**
+# **⚒️ Qwen Forge for ComfyUI** *(formerly ComfyUI-QwenVL-Mod)*
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/banner.png" alt="QwenVL-Mod Banner" width="100%" />
@@ -20,7 +20,24 @@
 [![Deploy ComfyUI-QwenVL-Mod on RunPod](https://raw.githubusercontent.com/huchukato/ComfyUI-Garage/master/img/b-mmh3-cu13-r.jpg)](https://get.runpod.io/huchukato-tpl-mmh3?sid1=github)
 [![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm) <a href="https://ko-fi.com/S6S21U9QDE"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="28" alt="ko-fi"></a>
 
-The ComfyUI-QwenVL custom node integrates powerful Qwen-VL series of vision-language models (LVLMs) from Alibaba Cloud, including latest Qwen3-VL, plus GGUF backends and text-only Qwen3 support. This advanced node enables seamless multimodal AI capabilities within your ComfyUI workflows, allowing for efficient text generation, image understanding, and video analysis.
+Qwen Forge turns rough ideas into production prompts. One node — **⚒️ Qwen Forge** — drives Qwen-VL series vision-language models from Alibaba Cloud (including Qwen3-VL and Qwen3.5) over both HF/Transformers and llama.cpp GGUF backends, writes prompts for MiniMax H3, Wan 2.2, LTX 2.3/2.5, Qwen Image/Edit, Krea and PONY, and still does classic image understanding and video analysis.
+
+## ⚒️ The Qwen Forge node
+
+One node does it all — pick the backend from the model dropdown (`HF:` / `GGUF:` prefixes), pick a preset, write your idea, press Generate:
+
+- **Forge face** — a single in-flow panel (model + seed, preset/camera-tag/style-tag dropdowns, idea box, duration segments, prompt output, Re-roll / Copy / Free VRAM / Generate, collapsible Advanced). Renders identically on the Classic and Nodes 2.0 frontends.
+- **Presets grouped by family** — MiniMax H3 (R2VA/FL2VA/I2VA, 5–20s), Wan 2.2, LTX, Qwen Image/Edit/Storyboard, Krea, PONY, IMG — plus every `Text ›` style (Enhance, Refine, Artistic Style…) merged from the old Prompt Enhancer.
+- **Growable reference slots** — starts with one `image`; connect it and `image2` appears, up to 9, mirroring the core MiniMax H3 Reference-to-Video node so `<Picture N>` tags line up. `video` always stays last.
+- **Generate in-place** — text-only prompts run right inside the node; wired media queues the graph.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/s01.png" width="31%" />
+  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/s02.png" width="33%" />
+  <img src="https://raw.githubusercontent.com/huchukato/ComfyUI-QwenVL-Mod/main/img/s03.png" width="33%" />
+</p>
+
+The old family nodes (QwenVL / Advanced / GGUF / Prompt Enhancer / LoadMedia) are deprecated and hidden — saved workflows keep working. Utils (Story Split, VRAM Cleanup) live under `⚒️ QwenVL-Mod/Utils`.
 
 ## Qwen Workflow Chat
 
@@ -37,6 +54,8 @@ The assistant applies only a restricted, validated action protocol. Model output
 <img width="690" height="652" alt="qwen-chat-1" src="https://github.com/user-attachments/assets/4456833b-4c8d-4484-b141-7e2eaa9ba255" /> <img width="710" height="900" alt="qwen-chat-2" src="https://github.com/user-attachments/assets/14e825a5-8c0c-48fb-9417-0c6e7cf7841f" />
 
 ## **📰 News & Updates**
+* **2026/12/19**: **v2.13.0 — Qwen Forge Rebrand & Node Consolidation**. [[Update](update.md#version-2130-20261219)]
+> ⚒️ One node to rule them all: `Qwen Forge` replaces the whole family (VL / Advanced / GGUF / Enhancer hidden, workflows still work). Forge face panel on both renderers, `Text ›` styles merged into the preset dropdown (grouped by family), `style_tag` on the face, and H3-style growable image inputs up to 9 references.
 * **2026/10/01**: **v2.10.2 — Livepeer Agent Integration Removed**. [[Update](update.md#version-2102-20261001)]
 > Removed the hackathon-specific render node and external Agent integration after the event ended.
 * **2026/09/22**: **v2.8.14 — Removed Duplicate Livepeer Node**. [[Update](update.md#version-2814-20260922)]
