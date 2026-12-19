@@ -358,43 +358,23 @@ GGUF models run on `llama-cpp-python` instead of Transformers — quantized weig
 
 ## **📥 Download Models**
 
-The models will be automatically downloaded on first use. If you prefer to download them manually, place them in the ComfyUI/models/LLM/Qwen-VL/ directory.
+HF models download automatically on first use. GGUF files go in `ComfyUI/models/llm/GGUF/`. The shipped catalog (`hf_models.json` / `gguf_models.json`) is tuned for prompt work — three sizes, all uncensored-tuned:
 
-### **HF Vision Models (Qwen-VL)**
-| Model | Link |
+### **HF models (`HF:` prefix)**
+| Model | VRAM (FP16) | Repo |
+| :---- | :---- | :---- |
+| Qwen3.5-4B-Deckard-Heretic-Thinking | ~9 GB | [DavidAU/Qwen3.5-4B-Deckard-HERETIC-UNCENSORED-Thinking](https://huggingface.co/DavidAU/Qwen3.5-4B-Deckard-HERETIC-UNCENSORED-Thinking) |
+| Qwen3.5-9B-Defiant-Fable-Heretic **(default)** | ~19 GB | [DavidAU/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP) |
+| Qwen3.8-27B-TTURBO-Fable-CF-709-ULTRA-Heretic | ~55 GB | [DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored](https://huggingface.co/DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored) |
+
+### **GGUF models (`GGUF:` prefix)**
+| Model | Repo |
 | :---- | :---- |
-| Qwen3-VL-2B-Instruct | [Download](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) |
-| Qwen3-VL-2B-Thinking | [Download](https://huggingface.co/Qwen/Qwen3-VL-2B-Thinking) |
-| Qwen3-VL-2B-Instruct-FP8 | [Download](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-FP8) |
-| Qwen3-VL-2B-Thinking-FP8 | [Download](https://huggingface.co/Qwen/Qwen3-VL-2B-Thinking-FP8) |
-| Qwen3-VL-4B-Instruct | [Download](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) |
-| Qwen3-VL-4B-Thinking | [Download](https://huggingface.co/Qwen/Qwen3-VL-4B-Thinking) |
-| Qwen3-VL-4B-Instruct-FP8 | [Download](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-FP8) |
-| Qwen3-VL-4B-Thinking-FP8 | [Download](https://huggingface.co/Qwen/Qwen3-VL-4B-Thinking-FP8) |
-| Qwen3-VL-8B-Instruct | [Download](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) |
-| Qwen3-VL-8B-Thinking | [Download](https://huggingface.co/Qwen/Qwen3-VL-8B-Thinking) |
-| Qwen3-VL-8B-Instruct-FP8 | [Download](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-FP8) |
-| Qwen3-VL-8B-Thinking-FP8 | [Download](https://huggingface.co/Qwen/Qwen3-VL-8B-Thinking-FP8) |
-| Qwen3-VL-32B-Instruct | [Download](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct) |
-| Qwen3-VL-32B-Thinking | [Download](https://huggingface.co/Qwen/Qwen3-VL-32B-Thinking) |
-| Qwen3-VL-32B-Instruct-FP8 | [Download](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-FP8) |
-| Qwen3-VL-32B-Thinking-FP8 | [Download](https://huggingface.co/Qwen/Qwen3-VL-32B-Thinking-FP8) |
+| Qwen3.5-4B-Claude-OS-HERETIC-GGUF | [mradermacher/Qwen3.5-4B-Claude-4.6-OS-Auto-Variable-HERETIC-UNCENSORED-THINKING-GGUF](https://huggingface.co/mradermacher/Qwen3.5-4B-Claude-4.6-OS-Auto-Variable-HERETIC-UNCENSORED-THINKING-GGUF) |
+| Qwen3.5-9B-Defiant-Fable-Heretic-GGUF | [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) |
+| Qwen3.8-27B-TTURBO-ULTRA-HERETIC-Uncen-GGUF | [DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored-NM-DAU-NEO-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored-NM-DAU-NEO-MTP-GGUF) |
 
-### **HF Text Models (Qwen3)**
-| Model | Link |
-| :---- | :---- |
-| Qwen3-0.6B | [Download](https://huggingface.co/Qwen/Qwen3-0.6B) |
-| Qwen3-4B-Instruct-2507 | [Download](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) |
-| qwen3-4b-Z-Image-Engineer | [Download](https://huggingface.co/BennyDaBall/qwen3-4b-Z-Image-Engineer) |
-
-### **GGUF Models (Manual Download)**
-| Group | Model | Repo | Alt Repo | Model Files | MMProj |
-| :-- | :-- | :-- | :-- | :-- | :-- |
-| Qwen text (GGUF) | Qwen3-4B-GGUF | [Qwen/Qwen3-4B-GGUF](https://huggingface.co/Qwen/Qwen3-4B-GGUF) |  | Qwen3-4B-Q4_K_M.gguf, Qwen3-4B-Q5_0.gguf, Qwen3-4B-Q5_K_M.gguf, Qwen3-4B-Q6_K.gguf, Qwen3-4B-Q8_0.gguf |  |
-| Qwen-VL (GGUF) | Qwen3-VL-4B-Instruct-GGUF | [Qwen/Qwen3-VL-4B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF) |  | Qwen3VL-4B-Instruct-F16.gguf, Qwen3VL-4B-Instruct-Q4_K_M.gguf, Qwen3VL-4B-Instruct-Q8_0.gguf | mmproj-Qwen3VL-4B-Instruct-F16.gguf |
-| Qwen-VL (GGUF) | Qwen3-VL-8B-Instruct-GGUF | [Qwen/Qwen3-VL-8B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF) |  | Qwen3VL-8B-Instruct-F16.gguf, Qwen3VL-8B-Instruct-Q4_K_M.gguf, Qwen3VL-8B-Instruct-Q8_0.gguf | mmproj-Qwen3VL-8B-Instruct-F16.gguf |
-| Qwen-VL (GGUF) | Qwen3-VL-4B-Thinking-GGUF | [Qwen/Qwen3-VL-4B-Thinking-GGUF](https://huggingface.co/Qwen/Qwen3-VL-4B-Thinking-GGUF) |  | Qwen3VL-4B-Thinking-F16.gguf, Qwen3VL-4B-Thinking-Q4_K_M.gguf, Qwen3VL-4B-Thinking-Q8_0.gguf | mmproj-Qwen3VL-4B-Thinking-F16.gguf |
-| Qwen-VL (GGUF) | Qwen3-VL-8B-Thinking-GGUF | [Qwen/Qwen3-VL-8B-Thinking-GGUF](https://huggingface.co/Qwen/Qwen3-VL-8B-Thinking-GGUF) |  | Qwen3VL-8B-Thinking-F16.gguf, Qwen3VL-8B-Thinking-Q4_K_M.gguf, Qwen3VL-8B-Thinking-Q8_0.gguf | mmproj-Qwen3VL-8B-Thinking-F16.gguf |
+Add your own entries to `hf_models.json` / `gguf_models.json` — the dropdown merges them automatically.
 
 ## **📖 Usage**
 
@@ -414,7 +394,7 @@ Open the **Advanced** section on the node face for `frame_count`, `max_tokens`, 
 
 | Parameter | Description | Default |
 | :---- | :---- | :---- |
-| **model\_name** | `HF:` / `GGUF:` prefixed — the prefix picks the backend. | HF: Qwen3-VL-4B-Instruct |
+| **model\_name** | `HF:` / `GGUF:` prefixed — the prefix picks the backend. | GGUF: Defiant-Fable-9B (Q6_K) |
 | **preset\_prompt** | Family-grouped presets + `Text ›` enhancer styles. | Describe this… |
 | **camera\_tag** | 19 camera-movement directives injected into the prompt. | None |
 | **style\_tag** | 12 visual-style directives (ANIME, PHOTOREALISTIC, NOIR…). | None |
@@ -452,7 +432,7 @@ Open the **Advanced** section on the node face for `frame_count`, `max_tokens`, 
 
 | Setting | Recommendation |
 | :---- | :---- |
-| **Model Choice** | For most users, Qwen3-VL-4B-Instruct is a great starting point. If you have a 40-series GPU, try the \-FP8 version for better performance. |
+| **Model Choice** | The 9B Defiant-Fable is the sweet spot for prompt work; the 4B Deckard for tight VRAM, the 27B TTURBO if you have a serious card. |
 | **Memory Mode** | Keep keep\_model\_loaded enabled (True) for the best performance if you plan to run the node multiple times. Disable it only if you are running out of VRAM for other nodes. |
 | **Quantization** | HF models run FP16 — pick `-FP8` HF variants or a GGUF file (Q4_K_M…) when VRAM is tight. |
 | **Performance** | The first time a model is loaded with a specific quantization, it may be slow. Subsequent runs (with keep\_model\_loaded enabled) will be much faster. |
