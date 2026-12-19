@@ -1,5 +1,11 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.14.0 (2026/12/19)
+
+- **New default model: Qwen3.5-9B Heretic Forge** — our own QLoRA finetune (`huchukato/qwen35-9b-heretic-forge`), trained for prompt generation: ForgeHub wildcard syntax, strict-JSON answers (NG Director analyze/plan), MiniMax/LTX/Qwen-style prompt crafting. Added to both catalogs — HF entry is the new default, GGUF quants Q3_K_M→Q8_0 in `huchukato/qwen35-9b-heretic-forge-GGUF` (pairs with the base `mmproj-BF16.gguf` — vision weights are untouched by the finetune).
+- **GGUF `_invoke` JSON fix** (was 2.13.5, unpublished): `strip_json_wrappers` no longer unwraps the answer when the caller requests `response_format: json_object` — it extracted the suggestion's `content` key and destroyed NG Director analyze responses. GGUF analyze/plan now works; HF path unchanged.
+
+
 ## Version 2.13.5 (2026/12/19)
 
 - **GGUF `_invoke` JSON fix**: when a caller requests `response_format: json_object` (as the MiniMax H3 NG Director's Analyze/Make-prompt routes always do), the output cleaner no longer unwraps the answer — `strip_json_wrappers` was extracting the suggestion's `content` key and discarding the rest, so every GGUF analysis failed with "provider's answer was not readable JSON". GGUF analyze/plan now works; HF path unchanged.

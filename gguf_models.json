@@ -1,6 +1,27 @@
 {
   "base_dir": "LLM/GGUF",
   "qwenVL_model": {
+    "Qwen3.5-9B-Heretic-Forge-GGUF": {
+      "author": "huchukato",
+      "repo_name": "qwen35-9b-heretic-forge-GGUF",
+      "repo_id": "huchukato/qwen35-9b-heretic-forge-GGUF",
+      "mmproj_file": "mmproj-BF16.gguf",
+      "model_files": [
+        "qwen35-9b-heretic-forge-Q3_K_M.gguf",
+        "qwen35-9b-heretic-forge-Q4_K_M.gguf",
+        "qwen35-9b-heretic-forge-Q5_K_M.gguf",
+        "qwen35-9b-heretic-forge-Q6_K.gguf",
+        "qwen35-9b-heretic-forge-Q8_0.gguf"
+      ],
+      "defaults": {
+        "context_length": 65536,
+        "image_max_tokens": 4096,
+        "n_batch": 512,
+        "gpu_layers": -1,
+        "top_k": 0,
+        "pool_size": 4194304
+      }
+    },
     "Qwen3.5-9B-Defiant-Fable-Heretic-GGUF": {
       "author": "DavidAU",
       "repo_name": "Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
