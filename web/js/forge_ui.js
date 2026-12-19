@@ -23,10 +23,17 @@ export function injectForgeTheme() {
  * The ResizeObserver re-runs node sizing whenever the element grows/shrinks.
  */
 export function fxDOMPanel(node, name, el) {
+    // Measure an inner wrapper: the renderer can stretch `el` to the allocated
+    // height, so reading el.offsetHeight feeds back into layout. The inner
+    // box always reports content height.
+    const inner = document.createElement("div");
+    inner.className = "fx-measure";
+    while (el.firstChild) inner.appendChild(el.firstChild);
+    el.appendChild(inner);
     const widget = node.addDOMWidget(name, "fxPanel", el, {
         serialize: false,
         hideOnZoom: false,
-        getMinHeight: () => el.offsetHeight + 8,
+        getMinHeight: () => inner.offsetHeight + 8,
     });
     try { widget.serializeValue = () => undefined; } catch {}
     const apply = () => {
@@ -34,7 +41,7 @@ export function fxDOMPanel(node, name, el) {
         node.setSize([Math.max(node.size?.[0] ?? 0, size[0]), size[1]]);
         node.setDirtyCanvas?.(true, true);
     };
-    new ResizeObserver(apply).observe(el);
+    new ResizeObserver(apply).observe(inner);
     requestAnimationFrame(apply);
     apply();
     return widget;

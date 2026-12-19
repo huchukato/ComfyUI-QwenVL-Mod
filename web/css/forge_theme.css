@@ -374,3 +374,5 @@ input[type="number"].fx-field {
     font-size: 10.5px;
     padding: 0 4px;
 }
+
+.fx-measure { height: max-content; }
