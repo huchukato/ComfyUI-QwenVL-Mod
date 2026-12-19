@@ -87,7 +87,7 @@ class QwenVL_Unified:
         }
 
     RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("RESPONSE",)
+    RETURN_NAMES = ("PROMPT",)
     FUNCTION = "process"
     CATEGORY = "🔮 QwenVL-Mod"
 

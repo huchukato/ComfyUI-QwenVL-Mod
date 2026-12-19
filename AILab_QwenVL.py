@@ -1290,7 +1290,7 @@ class AILab_QwenVL(QwenVLBase):
         }
 
     RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("RESPONSE",)
+    RETURN_NAMES = ("PROMPT",)
     FUNCTION = "process"
     CATEGORY = "🔮 QwenVL-Mod"
     DEPRECATED = True
@@ -1343,7 +1343,7 @@ class AILab_QwenVL_Advanced(QwenVLBase):
         }
 
     RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("RESPONSE",)
+    RETURN_NAMES = ("PROMPT",)
     FUNCTION = "process"
     CATEGORY = "🔮 QwenVL-Mod"
     DEPRECATED = True
