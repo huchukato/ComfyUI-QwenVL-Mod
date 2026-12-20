@@ -1465,6 +1465,30 @@ class ChatRuntime:
         message = (clean or "").strip() or "The model returned an empty response."
         return {"thinking": thinking, "message": message, "actions": [], "choices": []}
 
+    def complete(self, backend, model_name, prompt, options, images=None, video=None, system=None):
+        # Plain completion lane: caller-supplied system + raw prompt, no copilot
+        # protocol — for external callers (ForgeHub prompt assist) that carry
+        # their own persona.
+        available = self.models().get(backend)
+        if available is None:
+            raise ValueError("backend must be hf or gguf")
+        if not available:
+            raise ValueError(f"no models available for backend '{backend}'")
+        if not model_name:
+            model_name = available[0]
+        elif model_name not in available:
+            raise ValueError(f"unknown model '{model_name}'")
+        if not isinstance(prompt, str) or not prompt.strip():
+            raise ValueError("prompt must be a non-empty string")
+        opts = dict(options or {})
+        enable_thinking = bool(opts.get("thinking", False))
+        with self._lock:
+            text = self._generate(backend, model_name, prompt, opts, enable_thinking, images, video,
+                                  system=system)
+        thinking, clean = extract_thinking(text)
+        message = (clean or "").strip() or "The model returned an empty response."
+        return {"thinking": thinking, "message": message}
+
     def _generate(self, backend, model_name, prompt, options, enable_thinking, images, video=None, system=None):
         if backend == "hf":
             return self._chat_hf(model_name, prompt, options, enable_thinking, images, video, system)

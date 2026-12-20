@@ -138,6 +138,33 @@ async def _chat(request):
         return web.json_response({"error": "Chat generation failed. Check the ComfyUI console."}, status=500)
 
 
+@PromptServer.instance.routes.post("/qwenvl/complete")
+async def _complete(request):
+    try:
+        data = await request.json()
+        if not isinstance(data, dict):
+            raise ValueError("request body must be an object")
+        options = data.get("options") or {}
+        if not isinstance(options, dict):
+            raise ValueError("options must be an object")
+        result = await asyncio.to_thread(
+            CHAT_RUNTIME.complete,
+            data.get("backend"),
+            data.get("model"),
+            data.get("prompt"),
+            options,
+            data.get("images"),
+            data.get("video"),
+            data.get("system"),
+        )
+        return web.json_response(result)
+    except ValueError as error:
+        return web.json_response({"error": str(error)}, status=400)
+    except Exception as error:
+        print(f"[QwenVL Complete] {error}")
+        return web.json_response({"error": "Generation failed. Check the ComfyUI console."}, status=500)
+
+
 @PromptServer.instance.routes.post("/qwenvl/chat/unload")
 async def _chat_unload(request):
     try:
