@@ -360,16 +360,24 @@ GGUF models run on `llama-cpp-python` instead of Transformers — quantized weig
 
 HF models download automatically on first use. GGUF files go in `ComfyUI/models/llm/GGUF/`. The shipped catalog (`hf_models.json` / `gguf_models.json`) is tuned for prompt work — three sizes, all uncensored-tuned:
 
+### **⚒️ Qwen3.5-9B Heretic Forge — the default model**
+
+<img src="https://huggingface.co/huchukato/qwen35-9b-heretic-forge-GGUF/resolve/main/qwen-heretic-forge.jpeg" alt="Qwen3.5-9B Heretic Forge" width="100%" />
+
+Our own QLoRA finetune of the Defiant Fable base — 282 steps, 3 epochs, on ~4.2k examples distilled from a 27B teacher plus hand-written gold data. Trained specifically for this node's job: prompt enhancement, Director analyze/plan, `{wildcard|syntax}` and strict-JSON answers. Ships in both formats — bf16 for `HF:`, five quants for `GGUF:` ([huchukato/qwen35-9b-heretic-forge-GGUF](https://huggingface.co/huchukato/qwen35-9b-heretic-forge-GGUF), Q6_K recommended, `mmproj-BF16` included for vision).
+
 ### **HF models (`HF:` prefix)**
 | Model | VRAM (FP16) | Repo |
 | :---- | :---- | :---- |
+| **Qwen3.5-9B-Heretic-Forge (default)** | ~19 GB | [huchukato/qwen35-9b-heretic-forge](https://huggingface.co/huchukato/qwen35-9b-heretic-forge) |
 | Qwen3.5-4B-Deckard-Heretic-Thinking | ~9 GB | [DavidAU/Qwen3.5-4B-Deckard-HERETIC-UNCENSORED-Thinking](https://huggingface.co/DavidAU/Qwen3.5-4B-Deckard-HERETIC-UNCENSORED-Thinking) |
-| Qwen3.5-9B-Defiant-Fable-Heretic **(default)** | ~19 GB | [DavidAU/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP) |
+| Qwen3.5-9B-Defiant-Fable-Heretic | ~19 GB | [DavidAU/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-DARK-ROAST-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP) |
 | Qwen3.8-27B-TTURBO-Fable-CF-709-ULTRA-Heretic | ~55 GB | [DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored](https://huggingface.co/DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored) |
 
 ### **GGUF models (`GGUF:` prefix)**
 | Model | Repo |
 | :---- | :---- |
+| **Qwen3.5-9B-Heretic-Forge-GGUF (default)** | [huchukato/qwen35-9b-heretic-forge-GGUF](https://huggingface.co/huchukato/qwen35-9b-heretic-forge-GGUF) |
 | Qwen3.5-4B-Claude-OS-HERETIC-GGUF | [mradermacher/Qwen3.5-4B-Claude-4.6-OS-Auto-Variable-HERETIC-UNCENSORED-THINKING-GGUF](https://huggingface.co/mradermacher/Qwen3.5-4B-Claude-4.6-OS-Auto-Variable-HERETIC-UNCENSORED-THINKING-GGUF) |
 | Qwen3.5-9B-Defiant-Fable-Heretic-GGUF | [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF) |
 | Qwen3.8-27B-TTURBO-ULTRA-HERETIC-Uncen-GGUF | [DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored-NM-DAU-NEO-MTP-GGUF](https://huggingface.co/DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored-NM-DAU-NEO-MTP-GGUF) |
