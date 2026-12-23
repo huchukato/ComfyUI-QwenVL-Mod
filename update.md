@@ -1,5 +1,9 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.14.4 (2026/12/23)
+
+- Fixed node size resetting on reload/section toggle: the shared Forge UI auto-resize now keeps the workflow-saved height and applies only the section delta when collapsing/expanding, preserving user-resized nodes.
+
 ## Version 2.14.3 (2026/12/23)
 
 - `duration` output is now **FLOAT** (seconds) — links directly to video duration inputs like the MiniMax H3 `Float (duration)` node.

@@ -38,7 +38,12 @@ export function fxDOMPanel(node, name, el) {
     try { widget.serializeValue = () => undefined; } catch {}
     const apply = () => {
         const size = node.computeSize();
-        node.setSize([Math.max(node.size?.[0] ?? 0, size[0]), size[1]]);
+        if (node.__fxH === undefined) { node.__fxH = size[1]; return; }
+        const cur = node.size?.[1] ?? 0;
+        const delta = size[1] - node.__fxH;
+        if (Math.abs(delta) <= 2) return;
+        node.setSize([Math.max(node.size?.[0] ?? 0, size[0]), Math.max(size[1], cur + delta)]);
+        node.__fxH = size[1];
         node.setDirtyCanvas?.(true, true);
     };
     new ResizeObserver(apply).observe(inner);
@@ -71,7 +76,10 @@ export function fxSection(node, title, { open = false } = {}) {
         requestAnimationFrame(() => {
             if (!node) return;
             const size = node.computeSize();
-            node.setSize?.([Math.max(node.size?.[0] ?? 0, size[0]), size[1]]);
+            const delta = size[1] - (node.__fxH ?? size[1]);
+            const cur = node.size?.[1] ?? 0;
+            node.setSize?.([Math.max(node.size?.[0] ?? 0, size[0]), Math.max(size[1], cur + delta)]);
+            node.__fxH = size[1];
         });
     };
     head.onclick = () => setOpen(body.hidden);
