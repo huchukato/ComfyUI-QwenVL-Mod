@@ -1,5 +1,9 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.14.2 (2026/12/23)
+
+- **New `duration` INT output on `QwenVL_Unified`** — mirrors the 5s/10s/15s/20s segment-duration preset so it can drive video duration inputs by link instead of manual edits.
+
 ## Version 2.14.1 (2026/12/19)
 
 - **DavidAU 9B entries removed** — the Heretic Forge finetune replaces them in both catalogs; it is now the only 9B offered.

@@ -55,9 +55,19 @@ def _apply_style_tag(prompt, style_tag):
     return f"{directive}\n\n{prompt.strip()}" if prompt and prompt.strip() else directive
 
 
-def _with_ui(result):
+def _duration_int(duration):
+    try:
+        return int(str(duration).rstrip("s"))
+    except (TypeError, ValueError):
+        return int(DEFAULT_DURATION.rstrip("s"))
+
+
+def _with_ui(result, duration=None):
     text = result[0] if isinstance(result, (list, tuple)) else result
-    return {"ui": {"text": [text]}, "result": result}
+    out = result if isinstance(result, (list, tuple)) else (result,)
+    if duration is not None:
+        out = tuple(out) + (_duration_int(duration),)
+    return {"ui": {"text": [text]}, "result": out}
 
 
 def _combined_model_list():
@@ -123,8 +133,8 @@ class QwenVL_Unified:
             },
         }
 
-    RETURN_TYPES = ("STRING",)
-    RETURN_NAMES = ("PROMPT",)
+    RETURN_TYPES = ("STRING", "INT")
+    RETURN_NAMES = ("PROMPT", "duration")
     FUNCTION = "process"
     CATEGORY = "⚒️ QwenVL-Mod"
 
@@ -180,7 +190,7 @@ class QwenVL_Unified:
                 video=video,
                 duration=duration,
                 extra_images=extra_images,
-            ))
+            ), duration)
 
         if model_name.startswith(HF_PREFIX):
             m = model_name[len(HF_PREFIX):]
@@ -211,7 +221,7 @@ class QwenVL_Unified:
             frame_count=frame_count,
             duration=duration,
             extra_images=extra_images,
-        ))
+        ), duration)
 
 
 class QwenVL_Unified_Advanced(QwenVL_Unified):
@@ -333,7 +343,7 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
                 video=video,
                 duration=duration,
                 extra_images=extra_images,
-            ))
+            ), duration)
 
         if model_name.startswith(HF_PREFIX):
             m = model_name[len(HF_PREFIX):]
@@ -364,7 +374,7 @@ class QwenVL_Unified_Advanced(QwenVL_Unified):
             frame_count=frame_count,
             duration=duration,
             extra_images=extra_images,
-        ))
+        ), duration)
 
 
 NODE_CLASS_MAPPINGS = {
