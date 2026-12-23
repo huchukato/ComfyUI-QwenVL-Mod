@@ -90,6 +90,23 @@ export function fxHideWidget(widget) {
 
 const label = (w) => w.label || w.name?.replace(/_/g, " ");
 
+/** Segmented pill bar mirroring a combo widget — edits write back to widget.value. */
+export function fxSegBar(widget) {
+    const seg = fxEl("div", "fx-seg");
+    const sync = () => {
+        for (const b of seg.children) b.classList.toggle("on", b.dataset.v === String(widget.value));
+    };
+    for (const v of widget.options?.values ?? []) {
+        const b = fxEl("button", "", String(v));
+        b.type = "button";
+        b.dataset.v = String(v);
+        b.onclick = () => { widget.value = v; widget.callback?.(v); sync(); };
+        seg.append(b);
+    }
+    sync();
+    return { el: seg, sync };
+}
+
 /** Styled mirror of a hidden widget — edits write back to widget.value. */
 export function fxMirrorWidget(widget) {
     const row = fxEl("div", "fx-row");
