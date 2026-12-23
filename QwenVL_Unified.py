@@ -55,18 +55,18 @@ def _apply_style_tag(prompt, style_tag):
     return f"{directive}\n\n{prompt.strip()}" if prompt and prompt.strip() else directive
 
 
-def _duration_int(duration):
+def _duration_seconds(duration):
     try:
-        return int(str(duration).rstrip("s"))
+        return float(str(duration).rstrip("s"))
     except (TypeError, ValueError):
-        return int(DEFAULT_DURATION.rstrip("s"))
+        return float(DEFAULT_DURATION.rstrip("s"))
 
 
 def _with_ui(result, duration=None):
     text = result[0] if isinstance(result, (list, tuple)) else result
     out = result if isinstance(result, (list, tuple)) else (result,)
     if duration is not None:
-        out = tuple(out) + (_duration_int(duration),)
+        out = tuple(out) + (_duration_seconds(duration),)
     return {"ui": {"text": [text]}, "result": out}
 
 
@@ -133,7 +133,7 @@ class QwenVL_Unified:
             },
         }
 
-    RETURN_TYPES = ("STRING", "INT")
+    RETURN_TYPES = ("STRING", "FLOAT")
     RETURN_NAMES = ("PROMPT", "duration")
     FUNCTION = "process"
     CATEGORY = "⚒️ QwenVL-Mod"

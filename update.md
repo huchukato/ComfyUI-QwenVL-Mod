@@ -1,5 +1,9 @@
 # ComfyUI-QwenVL Update Log
 
+## Version 2.14.3 (2026/12/23)
+
+- `duration` output is now **FLOAT** (seconds) — links directly to video duration inputs like the MiniMax H3 `Float (duration)` node.
+
 ## Version 2.14.2 (2026/12/23)
 
 - **New `duration` INT output on `QwenVL_Unified`** — mirrors the 5s/10s/15s/20s segment-duration preset so it can drive video duration inputs by link instead of manual edits.
