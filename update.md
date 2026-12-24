@@ -1,6 +1,14 @@
 # ComfyUI-QwenVL Update Log
 
 
+## Version 2.14.8 (2026/12/24)
+
+- Forge UI kit upgrade: node height now computed (computeLayoutSize + load gate) instead of measured, so nodes can no longer inflate in either renderer
+- Zoom-aware popup menus replace native selects: model, preset (grouped by family), camera/style, advanced combos
+- Per-node accent colour: gear button in the Advanced header opens the swatch picker, saved per node
+- Muted violet node title bar
+
+
 ## Version 2.14.7 (2026/12/24)
 
 - Forge node sizing made deterministic: dropped the unreliable user-resize flag (programmatic setSize calls polluted it, so inflated heights were preserved forever). The node now always snaps to the computed content height; width stays user-resizable.

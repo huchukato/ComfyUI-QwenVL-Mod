@@ -317,6 +317,17 @@ input[type="number"].fx-field {
     font-style: normal;
 }
 
+/* Faces may carry Comfy's own multiline class — keep our skin winning. */
+.fx-face .fx-textarea {
+    background: var(--fx-bg-elev);
+    border: 1px solid var(--fx-border);
+    color: var(--fx-text);
+}
+
+.fx-textarea.fx-dim {
+    opacity: 0.65;
+}
+
 .fx-output {
     min-height: 48px;
     max-height: 180px;
@@ -385,3 +396,143 @@ input[type="number"].fx-field {
 }
 
 .fx-measure { height: max-content; }
+
+/* ── Popup menu (zoom-aware, lives on document.body) ───────────── */
+
+.fx-menu {
+    position: fixed;
+    z-index: 20000;
+    min-width: 140px;
+    max-height: 340px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    background: var(--fx-bg-elev);
+    border: 1px solid var(--fx-border-strong);
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    color: var(--fx-text);
+    font-family: var(--fx-font);
+}
+
+.fx-menu-it {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    padding: 5px 9px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--fx-text);
+    font: 500 1em var(--fx-font);
+    text-align: left;
+    cursor: pointer;
+}
+
+.fx-menu-it:hover {
+    background: var(--fx-panel-hover);
+}
+
+.fx-menu-it.on {
+    background: var(--fx-accent-soft);
+    color: var(--fx-accent-hover);
+}
+
+.fx-menu-it small {
+    margin-left: auto;
+    color: var(--fx-faint);
+    font-size: 0.85em;
+}
+
+.fx-menu-group {
+    padding: 5px 9px 2px;
+    color: var(--fx-faint);
+    font: 600 0.8em var(--fx-font);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.fx-swatch {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ── Combo button (styled mirror of a combo widget) ────────────── */
+
+.fx-combo {
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    padding-right: 22px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fx-combo::after {
+    content: "";
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid var(--fx-muted);
+    border-bottom: 1.5px solid var(--fx-muted);
+    transform: translateY(-70%) rotate(45deg);
+}
+
+/* ── Gear / accent button ──────────────────────────────────────── */
+
+.fx-gear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fx-faint);
+    cursor: pointer;
+    transition: color 120ms, background 120ms, border-color 120ms;
+}
+
+.fx-gear:hover {
+    color: var(--fx-text);
+    border-color: var(--fx-border);
+    background: var(--fx-panel-hover);
+}
+
+.fx-gear svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+}
+
+/* ── Segmented group (label + full-width seg bar) ──────────────── */
+
+.fx-seg-group {
+    margin: 2px 0 6px;
+}
+
+.fx-seg-group .fx-label {
+    display: block;
+    flex: none;
+    margin-bottom: 4px;
+}
+
+.fx-seg-group .fx-seg {
+    width: 100%;
+}
+
+.fx-seg-group .fx-seg button {
+    flex: 1 1 auto;
+    text-align: center;
+}

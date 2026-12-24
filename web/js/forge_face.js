@@ -1,6 +1,6 @@
 import { app } from "/scripts/app.js";
 import { api } from "/scripts/api.js";
-import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget, fxDOMPanel } from "./forge_ui.js";
+import { injectForgeTheme, fxEl, fxGroupWidgets, fxHideWidget, fxDOMPanel, fxAccentButton, fxMenu } from "./forge_ui.js";
 
 // Forge face for QwenVL_Unified: a single in-flow DOM body replaces the stock
 // widget stack — same discipline as Pixaroma's faces, but everything stays in
@@ -61,10 +61,6 @@ function shortModel(v) {
 
 function buildFace(node) {
     const syncs = [];
-    const bind = (w, el, get, set) => {
-        syncs.push(() => set(w.value));
-        el.addEventListener("change", () => { w.value = get(); w.callback?.(w.value); });
-    };
 
     const field = (label, ...els) => {
         const c = fxEl("div", "fx-col");
@@ -72,42 +68,47 @@ function buildFace(node) {
         return c;
     };
 
+    // Styled combo mirroring a hidden widget — opens the zoom-aware menu.
+    const combo = (w, mkItems, mkLabel) => {
+        const b = fxEl("button", "fx-field fx-combo");
+        b.type = "button";
+        const paint = () => { b.textContent = mkLabel(w.value); b.title = w.value ?? ""; };
+        b.onclick = (e) => {
+            e.stopPropagation();
+            fxMenu(b, mkItems(), w.value, (v) => { w.value = v; w.callback?.(v); paint(); });
+        };
+        syncs.push(paint);
+        paint();
+        return b;
+    };
+
     const root = fxEl("div", "fx-panel fx-face");
 
     // ── head: model + seed ─────────────────────────────────────────
     const head = fxEl("div", "fx-face-head");
     const modelW = findWidget(node, "model_name");
-    const modelSel = fxEl("select", "fx-field");
-    for (const v of modelW.options.values) {
-        const o = document.createElement("option");
-        o.value = v;
-        o.textContent = shortModel(v);
-        modelSel.append(o);
-    }
-    bind(modelW, modelSel, () => modelSel.value, (v) => { modelSel.value = v; });
-    head.append(field("Model", modelSel));
+    head.append(field("Model", combo(modelW,
+        () => modelW.options.values.map((v) => ({ key: v, label: shortModel(v), title: v })),
+        (v) => shortModel(v))));
 
     const seedW = findWidget(node, "seed");
     const seedIn = fxEl("input", "fx-field fx-face-seed");
     seedIn.type = "number";
     seedIn.title = "seed";
-    bind(seedW, seedIn, () => Number(seedIn.value), (v) => { seedIn.value = v; });
-    const seedRow = fxEl("div", "fx-face-head");
-    seedRow.append(seedIn);
+    syncs.push(() => {
+        if (document.activeElement !== seedIn) seedIn.value = seedW.value ?? 0;
+    });
+    seedIn.addEventListener("change", () => {
+        seedW.value = Number(seedIn.value);
+        seedW.callback?.(seedW.value);
+    });
 
+    const seedCol = field("Seed", seedIn);
+    seedCol.style.flex = "0 0 auto";
     const ctrlW = findWidget(node, "control_after_generate");
     if (ctrlW?.options?.values) {
-        const ctrl = fxEl("select", "fx-field fx-face-seed");
-        for (const v of ctrlW.options.values) {
-            const o = document.createElement("option");
-            o.value = o.textContent = v;
-            ctrl.append(o);
-        }
-        bind(ctrlW, ctrl, () => ctrl.value, (v) => { ctrl.value = v; });
-        seedRow.append(ctrl);
+        seedCol.append(combo(ctrlW, () => ctrlW.options.values, (v) => v));
     }
-    const seedCol = field("Seed", seedRow);
-    seedCol.style.flex = "0 0 auto";
     head.append(seedCol);
     root.append(head);
 
@@ -117,31 +118,20 @@ function buildFace(node) {
     for (const name of ["preset_prompt", "camera_tag", "style_tag"]) {
         const w = findWidget(node, name);
         if (!w) continue;
-        const sel = fxEl("select", "fx-field");
-        if (name === "preset_prompt") {
-            const groups = new Map();
-            for (const v of w.options.values) {
-                const fam = v.includes(" › ") ? v.split(" › ")[0] : "Other";
-                if (!groups.has(fam)) {
-                    const g = document.createElement("optgroup");
-                    g.label = fam;
-                    groups.set(fam, g);
-                    sel.append(g);
+        // Preset families ("Family › name") become menu groups.
+        const mkItems = name === "preset_prompt"
+            ? () => {
+                const fams = new Map();
+                for (const v of w.options.values) {
+                    const i = v.indexOf(" › ");
+                    const fam = i >= 0 ? v.slice(0, i) : "Other";
+                    if (!fams.has(fam)) fams.set(fam, []);
+                    fams.get(fam).push({ key: v, label: i >= 0 ? v.slice(i + 3) : v, group: fam });
                 }
-                const o = document.createElement("option");
-                o.value = o.textContent = v;
-                groups.get(fam).append(o);
+                return [...fams.values()].flat();
             }
-        } else {
-            for (const v of w.options.values) {
-                const o = document.createElement("option");
-                o.value = o.textContent = v;
-                sel.append(o);
-            }
-        }
-        sel.title = name.replace(/_/g, " ");
-        bind(w, sel, () => sel.value, (v) => { sel.value = v; });
-        row2.append(field(FACE_LABELS[name], sel));
+            : () => w.options.values;
+        row2.append(field(FACE_LABELS[name], combo(w, mkItems, (v) => v)));
     }
     root.append(row2);
 
@@ -261,6 +251,7 @@ function buildFace(node) {
     // ── advanced ───────────────────────────────────────────────────
     const refreshAdv = fxGroupWidgets(node, root, "Advanced", ADVANCED);
     syncs.push(refreshAdv);
+    root.querySelector(".fx-section-head")?.append(fxAccentButton(node, root));
 
     return { root, sync: () => syncs.forEach((s) => s()), out };
 }
@@ -282,8 +273,8 @@ app.registerExtension({
             this.__fxFace = face;
             face.sync();
             growImageInputs(this);
-            // Forge look: dark header + body, replacing the family's teal theme.
-            this.color = "#181827";
+            // Forge look: muted violet header + dark body.
+            this.color = "#342b63";
             this.bgcolor = "#10101b";
             const minW = () => this.setSize([Math.max(this.size?.[0] ?? 0, 550), this.size?.[1] ?? 140]);
             minW();
@@ -305,6 +296,8 @@ app.registerExtension({
             // populated yet, so shifting input slots leaves stale target_slot
             // indices — links land on the wrong input (the "IMAGE on duration"
             // bug). Serialized inputs are already in the right shape.
+            this.color = "#342b63";
+            this.bgcolor = "#10101b";
             this.__fxFace?.sync();
             return ret;
         };
