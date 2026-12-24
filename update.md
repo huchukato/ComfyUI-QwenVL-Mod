@@ -1,5 +1,10 @@
 # ComfyUI-QwenVL Update Log
 
+
+## Version 2.14.5 (2026/12/24)
+
+- Fixed Forge nodes growing oversized on load: the auto-resize no longer adds the size delta on top of the frontend-grown height (double-count). Nodes now target the exact computed height, keeping only the extra space the user added manually.
+
 ## Version 2.14.4 (2026/12/23)
 
 - Fixed node size resetting on reload/section toggle: the shared Forge UI auto-resize now keeps the workflow-saved height and applies only the section delta when collapsing/expanding, preserving user-resized nodes.
