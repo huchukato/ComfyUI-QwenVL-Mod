@@ -36,37 +36,15 @@ export function fxDOMPanel(node, name, el) {
         getMinHeight: () => inner.offsetHeight + 8,
     });
     try { widget.serializeValue = () => undefined; } catch {}
-    node.onResize = () => {
-        if (node.__fxAuto) return;
-        node.__fxUserResized = true;
-        try {
-            node.properties = node.properties ?? {};
-            node.properties.__fxUserResized = true;
-        } catch {}
-    };
-    const autoSet = (w, h) => {
-        node.__fxAuto = true;
-        try { node.setSize([w, h]); } finally { node.__fxAuto = false; }
-    };
     const apply = () => {
         // Vue renderer: the DOM widget's slot height is read from the stretched
         // el.offsetHeight — feed computedHeight the real content height instead
         widget.computedHeight = inner.offsetHeight + 8;
         const size = node.computeSize();
         const cur = node.size?.[1] ?? 0;
-        if (node.__fxH === undefined) {
-            node.__fxH = size[1];
-            if (!node.properties?.__fxUserResized && Math.abs(cur - size[1]) > 2) {
-                autoSet(Math.max(node.size?.[0] ?? 0, size[0]), size[1]);
-            }
-            return;
+        if (Math.abs(cur - size[1]) > 2) {
+            node.setSize([Math.max(node.size?.[0] ?? 0, size[0]), size[1]]);
         }
-        const delta = size[1] - node.__fxH;
-        if (Math.abs(delta) <= 2) return;
-        const userResized = node.__fxUserResized || node.properties?.__fxUserResized;
-        const extra = userResized ? Math.max(0, cur - node.__fxH) : 0;
-        autoSet(Math.max(node.size?.[0] ?? 0, size[0]), size[1] + extra);
-        node.__fxH = size[1];
         node.setDirtyCanvas?.(true, true);
     };
     new ResizeObserver(apply).observe(inner);
@@ -99,15 +77,7 @@ export function fxSection(node, title, { open = false } = {}) {
         requestAnimationFrame(() => {
             if (!node) return;
             const size = node.computeSize();
-            const delta = size[1] - (node.__fxH ?? size[1]);
-            const cur = node.size?.[1] ?? 0;
-            const userResized = node.__fxUserResized || node.properties?.__fxUserResized;
-            const extra = userResized ? Math.max(0, cur - node.__fxH) : 0;
-            node.__fxAuto = true;
-            try {
-                node.setSize?.([Math.max(node.size?.[0] ?? 0, size[0]), size[1] + extra]);
-            } finally { node.__fxAuto = false; }
-            node.__fxH = size[1];
+            node.setSize?.([Math.max(node.size?.[0] ?? 0, size[0]), size[1]]);
         });
     };
     head.onclick = () => setOpen(body.hidden);
