@@ -1,6 +1,11 @@
 # ComfyUI-QwenVL Update Log
 
 
+## Version 2.14.6 (2026/12/24)
+
+- Real fix for oversized Forge nodes on the Vue renderer (frontend 1.61.x): the DOM widget slot height is read from the stretched element, so the node self-inflated. The panel now writes the inner content height into widget.computedHeight before sizing the node.
+
+
 ## Version 2.14.5 (2026/12/24)
 
 - Fixed Forge nodes growing oversized on load: the auto-resize no longer adds the size delta on top of the frontend-grown height (double-count). Nodes now target the exact computed height, keeping only the extra space the user added manually.

@@ -49,6 +49,9 @@ export function fxDOMPanel(node, name, el) {
         try { node.setSize([w, h]); } finally { node.__fxAuto = false; }
     };
     const apply = () => {
+        // Vue renderer: the DOM widget's slot height is read from the stretched
+        // el.offsetHeight — feed computedHeight the real content height instead
+        widget.computedHeight = inner.offsetHeight + 8;
         const size = node.computeSize();
         const cur = node.size?.[1] ?? 0;
         if (node.__fxH === undefined) {
