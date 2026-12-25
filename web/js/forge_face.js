@@ -29,6 +29,12 @@ function growImageInputs(node) {
     // isn't populated yet, so reindexLinks can't repair the shifted
     // target_slot indices and restored links land on the wrong input.
     if (app.configuringGraph) return;
+    // Stale `prompt` inputs (a short-lived experiment, widget-converted) get
+    // dropped wherever they appear — duplicated/pasted nodes carry them.
+    for (let i = (node.inputs ?? []).length - 1; i >= 0; i--) {
+        if (node.inputs[i].name === "prompt") node.removeInput(i);
+    }
+    normalizeOutputs(node);
     const slots = (node.inputs ?? []).filter((i) => IMAGE_SLOT.test(i.name ?? ""));
     for (let i = slots.length - 1; i > 0; i--) {
         if (slots[i].link == null && slots[i - 1].link == null) {
@@ -75,6 +81,7 @@ function normalizeImageInputs(node) {
         const added = node.inputs.pop();
         node.inputs.splice(kept.length, 0, added);
     }
+    normalizeOutputs(node);
     reindexLinks(node);
 }
 
@@ -87,6 +94,27 @@ function syncWhenIdle(node) {
             if (!app.configuringGraph) normalizeImageInputs(node);
         }
     }, 50);
+}
+
+// Saves and duplicated nodes can carry stale outputs that no longer exist —
+// COMBO sockets left by widget-to-output experiments: drop them and renumber
+// origin_slot for every link that sat after.
+const VALID_OUT = /^(prompt|duration)$/;
+function normalizeOutputs(node) {
+    let dirty = false;
+    for (let i = (node.outputs ?? []).length - 1; i >= 0; i--) {
+        if (!VALID_OUT.test(node.outputs[i].name ?? "")) {
+            node.removeOutput(i);
+            dirty = true;
+        }
+    }
+    if (!dirty) return;
+    node.outputs.forEach((o, i) => {
+        (o.links ?? []).forEach((id) => {
+            const l = node.graph?.links?.[id];
+            if (l) l.origin_slot = i;
+        });
+    });
 }
 
 function findWidget(node, name) {

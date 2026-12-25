@@ -1,7 +1,7 @@
 [project]
 name = "ComfyUI-QwenVL-Mod"
 description = "Qwen Forge turns rough ideas into production prompts — vision-language prompt generation for MiniMax H3 (R2VA/FL2VA), Wan 2.2, LTX 2.3/2.5, Qwen Image/Edit, Krea and PONY, family-grouped presets, camera & style tags, HF + GGUF backends, multilingual output and local model discovery."
-version = "2.14.9"
+version = "2.14.10"
 license = {file = "LICENSE"}
 dependencies = ["transformers", "torch", "huggingface-hub", "hf_xet", "psutil", "numpy", "Pillow", "opencv-python", "bitsandbytes", "accelerate"]
 
