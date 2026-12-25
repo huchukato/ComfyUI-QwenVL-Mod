@@ -51,6 +51,44 @@ function growImageInputs(node) {
     }
 }
 
+// Load-time repair: deserialized saves can carry unlinked holes in the image
+// run or non-image inputs (video, prompt) sitting inside it — both render as
+// phantom slots and shift the visible link targets. Linked image slots keep
+// their order and renumber to image, image2..N; one empty trailing slot;
+// every other input (video, …) goes back to the tail.
+function normalizeImageInputs(node) {
+    const inputs = node.inputs ?? [];
+    const isImg = (i) => IMAGE_SLOT.test(i.name ?? "");
+    // `prompt` was a short-lived experiment — stale copies in old saves get
+    // dropped, linked or not (removeInput disconnects the wire cleanly).
+    for (let i = inputs.length - 1; i >= 0; i--) {
+        if (inputs[i].name === "prompt") node.removeInput(i);
+    }
+    const kept = inputs.filter((i) => isImg(i) && i.link != null);
+    const rest = inputs.filter((i) => !isImg(i));
+    kept.forEach((inp, i) => {
+        inp.name = i === 0 ? "image" : `image${i + 1}`;
+    });
+    node.inputs = [...kept, ...rest];
+    if (kept.length < MAX_IMAGES) {
+        node.addInput(kept.length === 0 ? "image" : `image${kept.length + 1}`, "IMAGE");
+        const added = node.inputs.pop();
+        node.inputs.splice(kept.length, 0, added);
+    }
+    reindexLinks(node);
+}
+
+function syncWhenIdle(node) {
+    if (!app.configuringGraph) return normalizeImageInputs(node);
+    let tries = 0;
+    const t = setInterval(() => {
+        if (!app.configuringGraph || ++tries > 600) {
+            clearInterval(t);
+            if (!app.configuringGraph) normalizeImageInputs(node);
+        }
+    }, 50);
+}
+
 function findWidget(node, name) {
     return node.widgets?.find((w) => w.name === name);
 }
@@ -316,5 +354,9 @@ app.registerExtension({
             if (text && this.__fxFace) this.__fxFace.out.textContent = text;
             return ret;
         };
+    },
+
+    loadedGraphNode(node) {
+        if (FACE_NODES.has(node?.comfyClass)) syncWhenIdle(node);
     },
 });

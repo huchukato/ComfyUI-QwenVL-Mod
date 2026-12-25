@@ -134,7 +134,7 @@ class QwenVL_Unified:
         }
 
     RETURN_TYPES = ("STRING", "FLOAT")
-    RETURN_NAMES = ("PROMPT", "duration")
+    RETURN_NAMES = ("prompt", "duration")
     FUNCTION = "process"
     CATEGORY = "⚒️ QwenVL-Mod"
 

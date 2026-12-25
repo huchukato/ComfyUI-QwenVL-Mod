@@ -1,6 +1,11 @@
 # ComfyUI-QwenVL Update Log
 
 
+## Version 2.14.9
+
+- Fixed phantom input slots on workflow load: saves carrying unlinked holes in the image slot run, or non-image inputs (`video`, legacy `prompt`) sitting inside it, shifted the visible link targets. On load the inputs are now normalized — linked image slots keep their order and renumber to `image, image2..N`, one empty trailing slot, `video` and any other inputs move back to the tail, stale `prompt` inputs are dropped (linked or not).
+- Qwen Forge output label is now `prompt` (lowercase), matching `duration`.
+
 ## Version 2.14.8 (2026/12/24)
 
 - Forge UI kit upgrade: node height now computed (computeLayoutSize + load gate) instead of measured, so nodes can no longer inflate in either renderer
