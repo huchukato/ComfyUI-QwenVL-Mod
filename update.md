@@ -1,6 +1,11 @@
 # ComfyUI-QwenVL Update Log
 
 
+## Version 2.14.11
+
+- Drops widget-converted inputs too (COMBO/STRING sockets left by widget-to-input experiments) — the actual source of the phantom dots, on load and on node edits.
+
+
 ## Version 2.14.10
 
 - Also drops stale outputs on load and on node edits: COMBO sockets left by widget-to-output experiments no longer survive as phantom slots.

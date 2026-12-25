@@ -29,10 +29,11 @@ function growImageInputs(node) {
     // isn't populated yet, so reindexLinks can't repair the shifted
     // target_slot indices and restored links land on the wrong input.
     if (app.configuringGraph) return;
-    // Stale `prompt` inputs (a short-lived experiment, widget-converted) get
-    // dropped wherever they appear — duplicated/pasted nodes carry them.
+    // Stale widget-converted inputs (the old `prompt`, any COMBO socket left
+    // by widget-to-input experiments) get dropped wherever they appear —
+    // duplicated/pasted nodes carry them.
     for (let i = (node.inputs ?? []).length - 1; i >= 0; i--) {
-        if (node.inputs[i].name === "prompt") node.removeInput(i);
+        if (node.inputs[i].widget || node.inputs[i].name === "prompt") node.removeInput(i);
     }
     normalizeOutputs(node);
     const slots = (node.inputs ?? []).filter((i) => IMAGE_SLOT.test(i.name ?? ""));
@@ -66,9 +67,10 @@ function normalizeImageInputs(node) {
     const inputs = node.inputs ?? [];
     const isImg = (i) => IMAGE_SLOT.test(i.name ?? "");
     // `prompt` was a short-lived experiment — stale copies in old saves get
-    // dropped, linked or not (removeInput disconnects the wire cleanly).
+    // dropped, linked or not, like any widget-converted input socket
+    // (removeInput disconnects the wire cleanly).
     for (let i = inputs.length - 1; i >= 0; i--) {
-        if (inputs[i].name === "prompt") node.removeInput(i);
+        if (inputs[i].widget || inputs[i].name === "prompt") node.removeInput(i);
     }
     const kept = inputs.filter((i) => isImg(i) && i.link != null);
     const rest = inputs.filter((i) => !isImg(i));
