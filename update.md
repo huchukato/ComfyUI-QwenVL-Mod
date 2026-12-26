@@ -1,6 +1,13 @@
 # ComfyUI-QwenVL Update Log
 
 
+## Version 2.14.15
+
+- Fixed mmproj pairing: a bare-filename fallback could silently pair a model with another repo's projector (e.g. the flat `mmproj-BF16.gguf` from the Forge 9B) — mmproj fallback hits are now only accepted when the file sits next to the resolved model.
+- New Qwen3.8-27B pick: `Ultimate-Heretic-Uncensored` (HF) and its `Turbo-Brilliance-V2.0-50x-NEO` GGUF counterpart replace the TWIN-TURBO-709 line; fixed a Q5_K_M filename that didn't exist in the repo.
+- R2VA presets: emit one `<Subject N>`/`<Picture N>` pair per attached image up to Picture 9 (logos/props count as subjects), `(S1)`–`(S9)` syntax; FORMAT example timecodes aligned with the per-duration rules.
+
+
 ## Version 2.14.14
 
 - Qwen Chat default model is now `qwen35-9b-heretic-forge-Q6_K` — the old "Defiant-Fable" default no longer exists in the GGUF catalog, so fresh installs silently fell back to the 4B Claude model.

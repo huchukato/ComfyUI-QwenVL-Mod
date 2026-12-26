@@ -625,7 +625,7 @@ class QwenVLGGUFBase:
 
             if mmproj_path is not None and not mmproj_path.exists():
                 found_mm = find_in_llm_paths(resolved.mmproj_filename, resolved.author or "", resolved.repo_dirname or "")
-                if found_mm is not None:
+                if found_mm is not None and found_mm.parent == model_path.parent:
                     print(f"[QwenVL] Using mmproj from alternate LLM path: {found_mm}")
                     mmproj_path = found_mm
                 else:
