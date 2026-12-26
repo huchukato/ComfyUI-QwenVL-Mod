@@ -56,6 +56,9 @@ function growImageInputs(node) {
             reindexLinks(node);
         }
     }
+    // removeInput() does not shift link.target_slot for later inputs —
+    // rebuild every slot mapping after any stale-slot removal.
+    reindexLinks(node);
 }
 
 // Load-time repair: deserialized saves can carry unlinked holes in the image
