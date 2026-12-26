@@ -177,7 +177,12 @@ export function fxMenu(anchor, items, current, onPick) {
     const accRoot = anchor?.closest?.(".fx-panel");
     if (accRoot) {
         const cs = getComputedStyle(accRoot);
-        for (const v of ["--fx-accent", "--fx-accent-hover", "--fx-accent-soft"]) {
+        for (const v of [
+            "--fx-accent", "--fx-accent-hover", "--fx-accent-soft",
+            "--fx-bg", "--fx-bg-elev", "--fx-panel", "--fx-panel-hover",
+            "--fx-border", "--fx-border-strong",
+            "--fx-text", "--fx-muted", "--fx-faint", "--fx-font",
+        ]) {
             const val = cs.getPropertyValue(v).trim();
             if (val) pop.style.setProperty(v, val);
         }

@@ -4,6 +4,7 @@
    injectForgeTheme() from forge_ui.js. Class prefix: fx-.
    ═══════════════════════════════════════════════════════════════════ */
 
+:root,
 .fx-panel,
 .fx-pop {
     --fx-bg: #0a0a13;
