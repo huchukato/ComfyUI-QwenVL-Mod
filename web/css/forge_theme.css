@@ -410,10 +410,10 @@ input[type="number"].fx-field {
     flex-direction: column;
     gap: 2px;
     padding: 4px;
-    background: var(--fx-bg-elev);
+    background: var(--fx-panel);
     border: 1px solid var(--fx-border-strong);
     border-radius: 8px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
     color: var(--fx-text);
     font-family: var(--fx-font);
 }

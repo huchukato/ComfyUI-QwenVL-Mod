@@ -158,8 +158,21 @@ function buildFace(node) {
     // ── head: model + seed ─────────────────────────────────────────
     const head = fxEl("div", "fx-face-head");
     const modelW = findWidget(node, "model_name");
+    // Model list grouped by source + quant — "GGUF · Q4_K_M" families, "HF"
+    // for safetensors. Same menu-group pattern as preset families below.
+    const QUANT = /[._-](IQ\d+_[A-Z]+|Q\d+_K_[SML]|Q\d+_K|Q\d+_\d+|BF16|FP16|F16|FP8|F32)\s*$/i;
     head.append(field("Model", combo(modelW,
-        () => modelW.options.values.map((v) => ({ key: v, label: shortModel(v), title: v })),
+        () => {
+            const fams = new Map();
+            for (const v of modelW.options.values) {
+                const gguf = /^GGUF:/i.test(v) || /\.gguf$/i.test(v);
+                const q = shortModel(v).match(QUANT);
+                const fam = gguf ? `GGUF · ${q ? q[1].toUpperCase() : "other"}` : "HF";
+                if (!fams.has(fam)) fams.set(fam, []);
+                fams.get(fam).push({ key: v, label: shortModel(v), title: v, group: fam });
+            }
+            return [...fams.values()].flat();
+        },
         (v) => shortModel(v))));
 
     const seedW = findWidget(node, "seed");
