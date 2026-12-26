@@ -1,6 +1,11 @@
 # ComfyUI-QwenVL Update Log
 
 
+## Version 2.14.14
+
+- Qwen Chat default model is now `qwen35-9b-heretic-forge-Q6_K` — the old "Defiant-Fable" default no longer exists in the GGUF catalog, so fresh installs silently fell back to the 4B Claude model.
+
+
 ## Version 2.14.11
 
 - Drops widget-converted inputs too (COMBO/STRING sockets left by widget-to-input experiments) — the actual source of the phantom dots, on load and on node edits.
