@@ -12,6 +12,7 @@ const COLOR_THEMES = {
     VisionGGUF:   { nodeColor: "#0d9489", nodeBgColor: "#134e4a", width: 360 }, // GGUF / unified
     Enhancer:     { nodeColor: "#d97706", nodeBgColor: "#451a03", width: 360 }, // prompt enhancer
     Utils:        { nodeColor: "#475569", nodeBgColor: "#1e293b", width: 300 }, // load media, tools
+    Forge:        { nodeColor: "#4D4091", nodeBgColor: "#1A1632", width: 360 }, // Qwen Forge
 };
 
 const NODE_COLORS = {
@@ -22,8 +23,8 @@ const NODE_COLORS = {
     // GGUF / unified
     "AILab_QwenVL_GGUF": "VisionGGUF",
     "AILab_QwenVL_GGUF_Advanced": "VisionGGUF",
-    "QwenVL_Unified": "VisionGGUF",
-    "QwenVL_Unified_Advanced": "VisionGGUF",
+    "QwenVL_Unified": "Forge",
+    "QwenVL_Unified_Advanced": "Forge",
 
     // Prompt enhancers
     "AILab_QwenVL_PromptEnhancer": "Enhancer",
@@ -81,6 +82,17 @@ app.registerExtension({
         nodeType.prototype.onNodeCreated = function () {
             const ret = orig?.apply(this, arguments);
             applyTheme(this, theme);
+            return ret;
+        };
+        // Forge nodes always wear the pack colors — stale workflow-saved
+        // colors get overwritten on load, same as TagForge/PVR do.
+        const origConfigure = nodeType.prototype.onConfigure;
+        nodeType.prototype.onConfigure = function () {
+            const ret = origConfigure?.apply(this, arguments);
+            if (themeKey === "Forge") {
+                this.color = theme.nodeColor;
+                this.bgcolor = theme.nodeBgColor;
+            }
             return ret;
         };
     },
