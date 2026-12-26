@@ -2,7 +2,7 @@ import { app } from "/scripts/app.js";
 import { api } from "/scripts/api.js";
 
 const STORAGE_KEY = "qwenvl.chat.v1";
-const DEFAULT_GGUF_MODEL = "Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-Q6_K.gguf";
+const DEFAULT_GGUF_MODEL = "qwen35-9b-heretic-forge-Q6_K.gguf";
 const GGUF_PREFIX = "GGUF: ";
 const HF_PREFIX = "HF: ";
 const modelBackend = () => (state.model || "").startsWith(HF_PREFIX) ? "hf" : "gguf";
