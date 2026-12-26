@@ -66,6 +66,8 @@ export function injectForgeTheme() {
  * Classic and Nodes 2.0 allocate the right space without hacks; the
  * ResizeObserver re-runs node sizing whenever the content grows/shrinks.
  */
+let loadGraceUntil = 0;
+
 export function fxDOMPanel(node, name, el) {
     const inner = document.createElement("div");
     inner.className = "fx-measure";
@@ -83,10 +85,10 @@ export function fxDOMPanel(node, name, el) {
     const apply = () => {
         // Runtime-only field, safe to write during a load; node.size is not.
         widget.computedHeight = contentH();
-        if (fxIsGraphLoading()) { fxAfterLoad(apply); return; }
+        if (fxIsGraphLoading()) { loadGraceUntil = Date.now() + 4000; fxAfterLoad(apply); return; }
         const size = node.computeSize();
         const cur = node.size?.[1] ?? 0;
-        if (Math.abs(cur - size[1]) > 2) {
+        if (size[1] - cur > 2 || (Date.now() > loadGraceUntil && Math.abs(cur - size[1]) > 2)) {
             node.setSize([Math.max(node.size?.[0] ?? 0, size[0]), size[1]]);
         }
         node.setDirtyCanvas?.(true, true);

@@ -84,14 +84,19 @@ app.registerExtension({
             applyTheme(this, theme);
             return ret;
         };
-        // Forge nodes always wear the pack colors — stale workflow-saved
-        // colors get overwritten on load, same as TagForge/PVR do.
+        // Forge nodes re-wear the pack colors on load only while they still
+        // show the color we last forced — a manually picked color wins.
         const origConfigure = nodeType.prototype.onConfigure;
         nodeType.prototype.onConfigure = function () {
             const ret = origConfigure?.apply(this, arguments);
             if (themeKey === "Forge") {
-                this.color = theme.nodeColor;
-                this.bgcolor = theme.nodeBgColor;
+                const forced = (this.properties?.fxThemeColors || "").split("|");
+                if (!this.color || this.color === forced[0] || this.color === theme.nodeColor)
+                    this.color = theme.nodeColor;
+                if (!this.bgcolor || this.bgcolor === forced[1] || this.bgcolor === theme.nodeBgColor)
+                    this.bgcolor = theme.nodeBgColor;
+                this.properties = this.properties || {};
+                this.properties.fxThemeColors = `${theme.nodeColor}|${theme.nodeBgColor}`;
             }
             return ret;
         };
